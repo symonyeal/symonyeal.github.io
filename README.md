@@ -42,6 +42,6 @@ python qa/sources.py                # card numbers against origin READMEs, outbo
 python qa/browser.py                 # with the local server running
 ```
 
-GitHub Actions runs the first three on every push; `pages.yml` publishes `site/`.
+`python gate.py` runs the first two.
 
 Code: MIT. Text and résumé: © Saimon Islam. Font (Inter): SIL Open Font License (`site/assets/fonts/OFL.txt`).
