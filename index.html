@@ -22,7 +22,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top wrap">
 <a class="brand" href="./">Saimon Islam</a>
-<nav aria-label="Main"><a href="./#projects">Projects</a> <a href="./#experience">Experience</a> <a href="resume.html">Résumé</a></nav>
+<nav aria-label="Main"><a href="./#factory">Optimization Factory</a> <a href="./#projects">Projects</a> <a href="./#experience">Experience</a> <a href="resume.html">Résumé</a></nav>
 </header>
 <main id="main" class="wrap">
 <section class="intro" aria-labelledby="name">
@@ -34,8 +34,12 @@
 <p class="links"><a href="resume.html" class="btn">Résumé</a><a href="mailto:symonyeal@gmail.com">Email</a><a href="https://github.com/symonyeal" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/saimon-islam-b9291292" rel="noopener">LinkedIn</a></p>
 </section>
 
-<section id="projects" aria-labelledby="projects-h">
-<h2 id="projects-h">Projects</h2>
+<section id="factory" aria-labelledby="factory-h">
+<h2 id="factory-h">Optimization Factory</h2>
+<div class="lead"><p>My Rust library for exact discrete and network optimization. It holds the algorithms I write myself (Max-Cut, QUBO, independent set, shortest and constrained paths, minimum-cost and multicommodity flow, minimal transversals) and a general LP, MILP and QP model layer over HiGHS and SCIP. My optimization projects are applications inside it and share its code.</p></div>
+<ul class="features"><li><h3>Memory safety</h3><p>Written in Rust. The algorithms are safe Rust: unsafe code appears only at calls into the HiGHS and SCIP C libraries, and the compiler forbids it in the command-line program. Every exact method is tested against an independent oracle (enumeration, a second algorithm or a HiGHS model), and selected steps are proved in Lean.</p></li><li><h3>Performance</h3><p>On 258 held-out Biq Mac instances, one core and 60 s each, the factory certified 42 sparse instances against SCIP’s 34, in a shifted geometric mean of 5.81 s against 12.70 s, and 36 dense instances against SCIP’s 13. On a 13,776-state graph a contraction-hierarchy query takes 120 µs against 704 µs for Dijkstra. Published specialist Max-Cut solvers remain faster.</p></li><li><h3>Algorithms</h3><p>Branch-and-cut over the cycle relaxation with exact odd-cycle separation; a semidefinite Max-Cut bound certified by a Cholesky eigenvalue bound; customizable contraction hierarchies; network simplex; branch-and-price for multicommodity flow; bidirectional resource-constrained labelling; MMCS and Fredman–Khachiyan dualization; exact double description for elementary modes.</p></li></ul>
+<p class="links"><a href="https://github.com/symonyeal/Optimization-Factory" class="btn" rel="noopener">Repository</a><a href="https://github.com/symonyeal/Optimization-Factory#algorithms" rel="noopener">Algorithm list</a></p>
+<h3 class="sub-h">Applications built on it</h3>
 <ul class="grid"><li class="card" id="electric-fleet">
 <p class="meta">Optimization · 2026</p>
 <h3><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/fleet" rel="noopener">Electric Fleet Optimization</a></h3>
@@ -43,9 +47,9 @@
 <p class="links"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/fleet" rel="noopener">Repository</a></p>
 </li><li class="card" id="supply-chain-cuts">
 <p class="meta">Optimization · 2026</p>
-<h3><a href="https://symonyeal.github.io/Supply-Chain-Cuts/" rel="noopener">Supply Chain Cuts</a></h3>
+<h3><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/supply" rel="noopener">Supply Chain Cuts</a></h3>
 <p>Which losses of one country’s output would cut world battery or solar production by a quarter? If plants can switch battery chemistry, lithium-ion supply has five, all in China.</p>
-<p class="links"><a href="https://symonyeal.github.io/Supply-Chain-Cuts/" rel="noopener">Interactive site</a><a href="https://github.com/symonyeal/Supply-Chain-Cuts" rel="noopener">Repository</a></p>
+<p class="links"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/supply" rel="noopener">Repository</a></p>
 </li><li class="card" id="supplier-panels">
 <p class="meta">Optimization · 2026</p>
 <h3><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/panels" rel="noopener">Resilient Supplier Panels</a></h3>
@@ -53,15 +57,30 @@
 <p class="links"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/panels" rel="noopener">Repository</a><a href="https://github.com/symonyeal/Optimization-Factory/releases?q=panels" rel="noopener">Releases</a></p>
 </li><li class="card" id="hypergraph-dualization">
 <p class="meta">Discrete mathematics · 2023–2024</p>
-<h3><a href="https://github.com/symonyeal/Hypergraph-Dualization/blob/main/thesis/revised/main.pdf" rel="noopener">Hypergraph Dualization (MSc thesis)</a></h3>
+<h3><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/dualization" rel="noopener">Hypergraph Dualization (MSc thesis)</a></h3>
 <p>My MSc thesis on symmetry in hypergraph dualization, with corrected statements formalized in Lean. On alternating-tree inputs, FK-A has an exponential recursion tree while a suitable memoized split rule uses linearly many subproblems.</p>
-<p class="links"><a href="https://github.com/symonyeal/Hypergraph-Dualization/blob/main/thesis/revised/main.pdf" rel="noopener">Revised thesis (PDF)</a><a href="https://github.com/symonyeal/Hypergraph-Dualization" rel="noopener">Repository</a></p>
+<p class="links"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/dualization" rel="noopener">Repository</a><a href="https://github.com/symonyeal/Optimization-Factory/blob/main/apps/dualization/thesis/main.pdf" rel="noopener">Corrected thesis (PDF)</a></p>
 </li><li class="card" id="metabolic-cut-sets">
 <p class="meta">Discrete mathematics · 2026</p>
 <h3><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/metabolic" rel="noopener">Minimal Metabolic Interventions</a></h3>
 <p>Computes minimal cut sets of E. coli metabolic networks from their 100,274 elementary modes in exact integer arithmetic, and measures where the MMCS search spends its nodes: most lie in dead subtrees, not repeated states.</p>
 <p class="links"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/metabolic" rel="noopener">Repository</a></p>
-</li><li class="card" id="mma-rankings">
+</li><li class="card" id="electricity-pricing">
+<p class="meta">Optimization · 2026</p>
+<h3><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/power" rel="noopener">Electricity Clearing and Pricing</a></h3>
+<p>Compares pricing rules for electricity markets by the side payments each leaves. On a FERC example, convex-hull pricing cuts side payments to generators from $1,690 to $365 with the same dispatch.</p>
+<p class="links"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/power" rel="noopener">Repository</a></p>
+</li><li class="card" id="sparse-portfolio">
+<p class="meta">Optimization · 2026</p>
+<h3><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/portfolio" rel="noopener">Sparse Portfolio Optimization</a></h3>
+<p>Portfolio models that hold at most K stocks, with every solution checked independently on public benchmarks. The investment test waits on licensed CRSP data.</p>
+<p class="links"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/portfolio" rel="noopener">Repository</a></p>
+</li></ul>
+</section>
+
+<section id="projects" aria-labelledby="projects-h">
+<h2 id="projects-h">Other projects</h2>
+<ul class="grid"><li class="card" id="mma-rankings">
 <p class="meta">Applied statistics · 2026</p>
 <h3><a href="https://symonyeal.github.io/MMA-Career-Rankings/" rel="noopener">MMA Career Rankings</a></h3>
 <p>Era-adjusted ratings for 34,150 fighters, fitted to 81,643 professional fights and ranked by career, peak and current form.</p>
@@ -76,26 +95,11 @@
 <h3><a href="https://symonyeal.github.io/Renter-Cost-Burden/" rel="noopener">Renter Cost Burden</a></h3>
 <p>An atlas of renter shelter costs across Canadian provinces, territories, metropolitan areas and 5,161 communities. In 2021, 33.2% of renter households spent at least 30% of income on shelter, down from 40.0% in 2016.</p>
 <p class="links"><a href="https://symonyeal.github.io/Renter-Cost-Burden/" rel="noopener">Interactive site</a><a href="https://github.com/symonyeal/Renter-Cost-Burden" rel="noopener">Repository</a></p>
-</li><li class="card" id="electricity-pricing">
-<p class="meta">Optimization · 2026</p>
-<h3><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/power" rel="noopener">Electricity Clearing and Pricing</a></h3>
-<p>Compares pricing rules for electricity markets by the side payments each leaves. On a FERC example, convex-hull pricing cuts side payments to generators from $1,690 to $365 with the same dispatch.</p>
-<p class="links"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/power" rel="noopener">Repository</a></p>
-</li><li class="card" id="sparse-portfolio">
-<p class="meta">Optimization · 2026</p>
-<h3><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/portfolio" rel="noopener">Sparse Portfolio Optimization</a></h3>
-<p>Portfolio models that hold at most K stocks, with every solution checked independently on public benchmarks. The investment test waits on licensed CRSP data.</p>
-<p class="links"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/portfolio" rel="noopener">Repository</a></p>
 </li><li class="card" id="open-source-watch">
 <p class="meta">Applied statistics · 2026</p>
 <h3><a href="https://symonyeal.github.io/Open-Source-Watch/" rel="noopener">Open-Source Watch</a></h3>
 <p>An open-source intelligence monitor for seven conflict and shipping regions, rebuilt after twice-daily collection. A trained text classifier replaced keyword rules (68% against 54% correct), and event linkage in Rust takes 0.06 s against 0.54 s.</p>
 <p class="links"><a href="https://symonyeal.github.io/Open-Source-Watch/" rel="noopener">Dashboard</a><a href="https://github.com/symonyeal/Open-Source-Watch" rel="noopener">Repository</a><a href="https://github.com/NoblerWorks-HQ/IRONSIGHT" rel="noopener">IRONSIGHT</a></p>
-</li><li class="card" id="ball-knowledge">
-<p class="meta">Simulation and games · 2026</p>
-<h3><a href="https://symonyeal.github.io/Ball-Knowledge/" rel="noopener">Ball Knowledge</a></h3>
-<p>A browser game: draft fifteen players from eight decades of club football under a salary cap, then play your club’s real domestic league.</p>
-<p class="links"><a href="https://symonyeal.github.io/Ball-Knowledge/" rel="noopener">Play in the browser</a><a href="https://github.com/symonyeal/Ball-Knowledge" rel="noopener">Repository</a></p>
 </li></ul>
 </section>
 
