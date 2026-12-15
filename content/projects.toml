@@ -11,6 +11,7 @@
 
 [[project]]
 slug = "electric-fleet"
+app = "fleet"
 title = "Electric Fleet Optimization"
 year = "2026"
 subject = "Optimization"
@@ -30,6 +31,7 @@ source = "README, Results table (revision 8f07c5c); docs/results/README.md, Rout
 
 [[project]]
 slug = "supply-chain-cuts"
+app = "supply"
 title = "Supply Chain Cuts"
 year = "2026"
 subject = "Optimization"
@@ -44,11 +46,12 @@ results = [
 limits = "Much capacity outside China is estimated from export volumes. Actual plant switchability is unmeasured. Recorded export restrictions fail the predictive test."
 contribution = "Independent project: model, enumeration methods, data reconciliation, validation and interactive site."
 tags = ["network interdiction", "linear programming", "Monte Carlo", "supply-chain risk", "Python", "Rust"]
-links = [["Interactive site", "https://symonyeal.github.io/Supply-Chain-Cuts/"], ["Repository", "https://github.com/symonyeal/Supply-Chain-Cuts"]]
+links = [["Repository", "https://github.com/symonyeal/Optimization-Factory/tree/main/apps/supply"]]
 source = "README, Main findings and Updated model results (718104f)"
 
 [[project]]
 slug = "supplier-panels"
+app = "panels"
 title = "Resilient Supplier Panels"
 year = "2026"
 subject = "Optimization"
@@ -68,6 +71,7 @@ source = "README, short answer, three examples, Validation and benchmark note (f
 
 [[project]]
 slug = "hypergraph-dualization"
+app = "dualization"
 title = "Hypergraph Dualization (MSc thesis)"
 year = "2023–2024"
 subject = "Discrete mathematics"
@@ -82,11 +86,12 @@ results = [
 limits = "Whether dualization is solvable in polynomial time remains open. The growth of the degree-sum rule’s distinct subproblems is also open; finite computations do not establish an asymptotic bound."
 contribution = "MSc thesis, Simon Fraser University, 2024 (senior supervisor: Tamon Stephen). The maintained Python implementation; the legacy implementation credits Saimon Islam and Lacey Liang."
 tags = ["hypergraphs", "monotone Boolean functions", "automorphism groups", "Lean", "Python"]
-links = [["Revised thesis (PDF)", "https://github.com/symonyeal/Hypergraph-Dualization/blob/main/thesis/revised/main.pdf"], ["Repository", "https://github.com/symonyeal/Hypergraph-Dualization"]]
+links = [["Repository", "https://github.com/symonyeal/Optimization-Factory/tree/main/apps/dualization"], ["Corrected thesis (PDF)", "https://github.com/symonyeal/Optimization-Factory/blob/main/apps/dualization/thesis/main.pdf"]]
 source = "Hypergraph-Dualization README and thesis/CLAIMS.md at c1e49a1, rechecked at e5479ac; research Theorems 4.24–4.26 and ε(7)"
 
 [[project]]
 slug = "metabolic-cut-sets"
+app = "metabolic"
 title = "Minimal Metabolic Interventions"
 year = "2026"
 subject = "Discrete mathematics"
@@ -163,6 +168,7 @@ source = "README, Findings and Definitions and limits (main, 2026-11-07)"
 
 [[project]]
 slug = "electricity-pricing"
+app = "power"
 title = "Electricity Clearing and Pricing"
 year = "2026"
 subject = "Optimization"
@@ -181,6 +187,7 @@ source = "README, Background; docs/VALIDATION.md, Cases and Checks (12eb0d2)"
 
 [[project]]
 slug = "sparse-portfolio"
+app = "portfolio"
 title = "Sparse Portfolio Optimization"
 year = "2026"
 subject = "Optimization"
@@ -215,21 +222,3 @@ contribution = "Independent project built on the IRONSIGHT front end: engine, co
 tags = ["text classification", "record linkage", "open-source intelligence", "Rust", "TypeScript"]
 links = [["Dashboard", "https://symonyeal.github.io/Open-Source-Watch/"], ["Repository", "https://github.com/symonyeal/Open-Source-Watch"], ["IRONSIGHT", "https://github.com/NoblerWorks-HQ/IRONSIGHT"]]
 source = "README, introduction, Coverage, linkage and Validation (91c33b2)"
-
-[[project]]
-slug = "ball-knowledge"
-title = "Ball Knowledge"
-year = "2026"
-subject = "Simulation and games"
-headline = "A browser game: draft fifteen players from eight decades of club football under a salary cap, then play your club’s real domestic league."
-problem = "A draft game across football eras must compare players from different decades on one scale and simulate plausible matches without a server."
-approach = "52,976 club-era cards for 25,382 players from 268 clubs, rated from EA FIFA/FC and Championship Manager data or estimated where those are missing. A match model compares attack, midfield, defence and goalkeeper to set expected goals."
-results = [
-  "The match model was fitted to club results from 2014–2019 and checked on 2020–2023.",
-  "Runs entirely in the browser with bundled data; no account or install.",
-]
-limits = "Era adjustments, manager grades and chemistry are declared game rules, not measurements; 1950s–1970s ratings are almost entirely estimated."
-contribution = "Independent project: game design, data pipeline, match model and interface."
-tags = ["simulation", "JavaScript", "data pipeline", "Wikidata"]
-links = [["Play in the browser", "https://symonyeal.github.io/Ball-Knowledge/"], ["Repository", "https://github.com/symonyeal/Ball-Knowledge"]]
-source = "README, Ball Knowledge and The historical archive is uneven"

@@ -19,7 +19,7 @@ def load(name):
     return tomllib.loads((R / "content" / f"{name}.toml").read_text(encoding="utf-8"))
 
 
-P, CV, PR = load("profile"), load("resume"), load("projects")["project"]
+P, CV, PR, FX = load("profile"), load("resume"), load("projects")["project"], load("factory")
 
 
 def a(url, label, cls=""):
@@ -54,7 +54,7 @@ def head(title, desc, path):
 <a class="skip" href="#main">Skip to content</a>
 <header class="top wrap">
 <a class="brand" href="./">{e(P['name'])}</a>
-<nav aria-label="Main"><a href="./#projects">Projects</a> <a href="./#experience">Experience</a> <a href="resume.html">Résumé</a></nav>
+<nav aria-label="Main"><a href="./#factory">Optimization Factory</a> <a href="./#projects">Projects</a> <a href="./#experience">Experience</a> <a href="resume.html">Résumé</a></nav>
 </header>
 """
 
@@ -97,9 +97,18 @@ def index():
 <p class="links">{a('resume.html', 'Résumé', 'btn')}{a('mailto:' + P['email'], 'Email')}{a(P['github'], 'GitHub')}{a(P['linkedin'], 'LinkedIn')}</p>
 </section>
 
+<section id="factory" aria-labelledby="factory-h">
+<h2 id="factory-h">{e(FX['title'])}</h2>
+<div class="lead">{''.join(f'<p>{e(x)}</p>' for x in FX['lead'])}</div>
+<ul class="features">{''.join(f'<li><h3>{e(f["title"])}</h3><p>{e(f["text"])}</p></li>' for f in FX['feature'])}</ul>
+<p class="links">{a(FX['repo'], 'Repository', 'btn')}{a(FX['algorithms'], 'Algorithm list')}</p>
+<h3 class="sub-h">Applications built on it</h3>
+<ul class="grid">{''.join(project(p) for p in PR if 'app' in p)}</ul>
+</section>
+
 <section id="projects" aria-labelledby="projects-h">
-<h2 id="projects-h">Projects</h2>
-<ul class="grid">{''.join(project(p) for p in PR)}</ul>
+<h2 id="projects-h">Other projects</h2>
+<ul class="grid">{''.join(project(p) for p in PR if 'app' not in p)}</ul>
 </section>
 
 <section id="experience" aria-labelledby="exp-h">

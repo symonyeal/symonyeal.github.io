@@ -1,0 +1,22 @@
+# The featured section: the Optimization Factory and what it offers. Every number is copied from the
+# Optimization-Factory README or docs at the revision in `source`.
+
+title = "Optimization Factory"
+repo = "https://github.com/symonyeal/Optimization-Factory"
+algorithms = "https://github.com/symonyeal/Optimization-Factory#algorithms"
+lead = [
+  "My Rust library for exact discrete and network optimization. It holds the algorithms I write myself (Max-Cut, QUBO, independent set, shortest and constrained paths, minimum-cost and multicommodity flow, minimal transversals) and a general LP, MILP and QP model layer over HiGHS and SCIP. My optimization projects are applications inside it and share its code.",
+]
+source = "README, Algorithms and Where things are; docs/BIQMAC.md, held-out results; crates/net route_bench (f6c0171)"
+
+[[feature]]
+title = "Memory safety"
+text = "Written in Rust. The algorithms are safe Rust: unsafe code appears only at calls into the HiGHS and SCIP C libraries, and the compiler forbids it in the command-line program. Every exact method is tested against an independent oracle (enumeration, a second algorithm or a HiGHS model), and selected steps are proved in Lean."
+
+[[feature]]
+title = "Performance"
+text = "On 258 held-out Biq Mac instances, one core and 60 s each, the factory certified 42 sparse instances against SCIP’s 34, in a shifted geometric mean of 5.81 s against 12.70 s, and 36 dense instances against SCIP’s 13. On a 13,776-state graph a contraction-hierarchy query takes 120 µs against 704 µs for Dijkstra. Published specialist Max-Cut solvers remain faster."
+
+[[feature]]
+title = "Algorithms"
+text = "Branch-and-cut over the cycle relaxation with exact odd-cycle separation; a semidefinite Max-Cut bound certified by a Cholesky eigenvalue bound; customizable contraction hierarchies; network simplex; branch-and-price for multicommodity flow; bidirectional resource-constrained labelling; MMCS and Fredman–Khachiyan dualization; exact double description for elementary modes."
