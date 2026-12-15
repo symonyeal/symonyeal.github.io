@@ -18,26 +18,9 @@ intro = [
   "I'm a mathematician. I write exact optimization software in Rust, and I manage HR systems projects for the Government of Yukon.",
 ]
 
-# The stat strip under the introduction. value is set large; {projects} is the number of projects listed.
-[[stat]]
-value = "MSc"
-label = "Mathematics (Operations Research), Simon Fraser University, 2024"
-
-[[stat]]
-value = "{projects}"
-label = "public projects with code, data and results"
-
-[[stat]]
-value = "100+"
-label = "Oracle SQL and SQR reports built for Yukon payroll, finance and HR"
-
-[[stat]]
-value = "$200M"
-label = "in annual anesthesia contracts analysed for the BC Ministry of Health"
-
-# Action titles for the sections below the factory. {others} is the number of projects without an `app` key, in words.
-[sections]
-projects = "{others} more projects publish interactive sites built on public data."
-experience = "I have worked in government analytics since 2023, first for the BC Ministry of Health and now for the Government of Yukon."
-# Timeline bars for these organisations are drawn in the accent.
-highlight = ["Government of Yukon", "Ministry of Health"]
+# Experience timeline: bar colour by country, read from each entry's `place`.
+[countries]
+"Canada" = { codes = ["YT", "BC"], colour = "#1d4ed8" }
+"United States" = { codes = ["VA"], colour = "#e07b00" }
+"Bangladesh" = { codes = ["Bangladesh"], colour = "#0e9f6e" }
+"United Kingdom" = { codes = ["UK"], colour = "#6b7280" }

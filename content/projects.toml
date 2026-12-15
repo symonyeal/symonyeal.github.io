@@ -5,7 +5,9 @@
 #   slug        anchor id
 #   subject     one of SUBJECTS in build.py
 #   finding     one sentence: what it does
-#   stat, stat_label   the key number, set large, and what it counts
+#   stat, stat_label   the key number and what it counts (shown when the project is opened)
+#   methods     bullets: the methods and models used
+#   crates      Optimization Factory crates the project uses or shares code with
 #   problem, approach, results, limits   the write-up (not shown on the site; the source for finding and stat)
 #   contribution  what the author did
 #   links       [label, url] pairs; the first is the primary action
@@ -19,6 +21,8 @@ subject = "Optimization"
 finding = "Plans electric-vehicle routes with charging stops and proves how far each plan is from optimal."
 stat = "3 of 4"
 stat_label = "proven optima shorter than the published benchmark value"
+methods = ["Mixed-integer model on a station-path multigraph", "Column generation with rounded capacity cuts", "Lagrangian lower bounds at every exact pricing", "Bus fleet sizing from a GTFS timetable by network flow"]
+crates = ["lp", "net"]
 problem = "Electric vans and buses have limited range, so a plan must decide when and where each vehicle recharges as well as where it goes. The IEEE WCCI-2020 benchmark for electric-vehicle routing published values as upper bounds that were never verified optimal, and later heuristics report no lower bounds."
 approach = "A mixed-integer model on a station-path multigraph, bounded by a set-partitioning linear program solved by column generation with rounded capacity cuts; the Lagrangian bound is valid at every exact pricing. Every reported plan is replayed and every bound comes from an admitted result bundle, so each instance is labelled certified or bracketed. The same code schedules and charges TransLink’s Route 100 timetable (219 trips a day)."
 results = [
@@ -41,6 +45,8 @@ subject = "Optimization"
 finding = "Finds which losses of one country's output would cut world battery or solar production by 25%."
 stat = "5"
 stat_label = "single points of failure in lithium-ion supply, all in China, if plants can switch chemistry"
+methods = ["Capacity network with a recourse linear program", "Interdiction MILP built from the LP dual", "Minimal cut sets enumerated three independent ways", "Exact lower bound plus Monte Carlo for annual risk"]
+crates = []
 problem = "Batteries and solar panels pass through mines, refineries and factories in many countries. Which losses of one country’s output, alone or with up to two others, would cut world production by at least 25% over 24 months, and how often might that happen?"
 approach = "A capacity network from mine to cell, built from 2024 production statistics and, where those are missing, export mass. A recourse linear program gives the least shortfall under each disruption. Minimal cut sets of up to three losses are enumerated three ways that share no code (an interdiction MILP built from the LP dual, a lattice search pruned by capacity dominance, exhaustive search), and their lists agree. Annual probability is bracketed by an exact lower bound plus a Monte Carlo residual."
 results = [
@@ -63,6 +69,8 @@ subject = "Optimization"
 finding = "Picks USDA food suppliers so every product stays covered if any one supplier fails."
 stat = "30 of 40"
 stat_label = "baskets have no such panel, because one product has a single approved supplier"
+methods = ["Panels as minimal transversals of a scenario hypergraph", "Branch and bound for a smallest panel", "Berge, FK-B and MMCS enumeration", "A counting theorem that counts panels without listing them"]
+crates = ["transversal"]
 problem = "The USDA approves vendors for specific products before they may bid on its food purchases. A buyer wants a panel of suppliers that still covers every product in a basket after any one supplier fails. How small can it be, how many exist, and which suppliers cannot be replaced?"
 approach = "Resilient panels are the minimal transversals of a scenario hypergraph. Branch and bound finds a smallest panel exactly (median 2 µs). Berge’s method and FK-B, from the author’s MSc thesis, and MMCS enumerate every minimal panel; a counting theorem counts them without listing. Separate code checks every panel against the USDA list, and an exhaustive search checks that the enumeration is complete."
 results = [
@@ -85,6 +93,8 @@ subject = "Discrete mathematics"
 finding = "My MSc thesis on symmetry in the Fredman–Khachiyan dualization algorithms, with corrected statements proved in Lean."
 stat = "ε(7) = 3/7"
 stat_label = "frequency bound proved; the Fano plane attains it"
+methods = ["Fredman–Khachiyan algorithms FK-A and FK-B", "Automorphism groups and symmetry of hypergraphs", "Lean 4 and Mathlib proofs of the corrected statements", "Python implementation checked against an independent oracle"]
+crates = ["transversal"]
 problem = "Given two hypergraphs, decide whether each is the transversal hypergraph of the other: list every minimal way to meet all of a family of sets, and prove the list complete. Whether this can be done in polynomial time is open. Fredman and Khachiyan’s algorithms FK-A and FK-B run in quasi-polynomial time, but FK-A slows on highly symmetric families."
 approach = "The thesis studies symmetry in hypergraphs and their transversals. The maintained repository implements FK-A and FK-B on one bitset model, checks their answers against an independent transversal oracle, and formalizes audited thesis statements and corrections in Lean 4 with Mathlib."
 results = [
@@ -107,6 +117,8 @@ subject = "Discrete mathematics"
 finding = "Computes minimal cut sets of E. coli metabolic networks and measures where the search spends its time."
 stat = "79.3%"
 stat_label = "of search nodes on the combined-growth search sit in dead subtrees, not repeated states"
+methods = ["Elementary modes by exact double description", "MMCS hitting-set enumeration with twins merged", "Census of where the search spends its nodes", "Checks against brute force, Berge, SHD and an LP oracle"]
+crates = ["transversal"]
 problem = "A minimal cut set of a metabolic network is a set of reactions whose removal blocks a target function, such as growth or ethanol export, and contains no smaller blocking set. Given the elementary modes carrying the target, the cut sets are the minimal hitting sets of their supports: a hypergraph dualization problem, usually solved by MMCS."
 approach = "Elementary modes of a BiGG model are enumerated in exact integer arithmetic; MMCS enumerates the minimal hitting sets with static twins merged; every enumerated family is checked against at least one independent enumerator (brute force, Berge, SHD or an LP cut oracle)."
 results = [
@@ -128,6 +140,8 @@ subject = "Applied statistics"
 finding = "Era-adjusted ratings for 34,150 fighters, ranked by career, peak and current form."
 stat = "81,643"
 stat_label = "professional fights rated"
+methods = ["Whole-History Rating: Bayesian paired comparison over whole careers", "Promotion strength shrunk toward the average where evidence is thin", "Prequential evaluation and uncertainty intervals", "Fighter identity resolved across data sources"]
+crates = []
 problem = "Ranking fighters across three decades and many promotions: rating scales drift upward over time, promotions differ in depth, and a short unbeaten record can look better than a long elite career."
 approach = "Whole-History Rating (Coulom, 2008) fitted to every career at once, so later results revalue earlier wins. Promotion weights are kept out of the rating and pulled toward the average where evidence is thin. The model is written in Rust; source acquisition and staging are in Python."
 results = [
@@ -149,6 +163,8 @@ subject = "Applied statistics"
 finding = "Compares any Canadian place with similar places and its neighbours, from live Statistics Canada and OECD data."
 stat = "20"
 stat_label = "NAICS sectors in the shift-share split of payroll job change"
+methods = ["Shift-share decomposition of payroll job change (Dunn, 1960)", "Ranking within cohorts of comparable areas", "Nearest-neighbour search for similar places", "Live queries to Statistics Canada and OECD APIs"]
+crates = []
 problem = "How does a Canadian place compare with similar places, its neighbours and its province on population, jobs, income and housing, using only published official data?"
 approach = "The page queries Statistics Canada and the OECD when a view opens and ships no downloaded observations. Places are ranked within cohorts of comparable areas; payroll job change from SEPH is split by shift-share (Dunn, 1960) into national growth, sector mix and regional shift; neighbours come from simplified 2021 boundaries."
 results = [
@@ -170,6 +186,8 @@ subject = "Applied statistics"
 finding = "An atlas of renter shelter costs across Canada, from Census, Housing Survey, CMHC and CPI measures, each kept to its own population and period."
 stat = "5,161"
 stat_label = "communities mapped, with provinces, territories and metropolitan areas"
+methods = ["Census, Housing Survey, CMHC and CPI series, each kept to its own population", "Maps from provinces down to communities", "Suppressed and rounded cells shown as published"]
+crates = []
 problem = "How heavy are renters’ shelter costs across Canada, and how have rents moved against prices, using only Statistics Canada and CMHC measures?"
 approach = "Census burden rates, the Canadian Housing Survey, CMHC’s rental survey and the CPI rent index, each kept with its own population and period. The site never divides one measure by another; suppressed cells stay empty."
 results = [
@@ -192,6 +210,8 @@ subject = "Optimization"
 finding = "Compares electricity-market pricing rules by the side payments each leaves, with the same dispatch."
 stat = "$1,690 → $365"
 stat_label = "uplift on the FERC staff case, marginal against convex-hull pricing"
+methods = ["Unit commitment as a mixed-integer program", "Locational marginal, convex-hull and average-incremental-cost prices", "Exact unit hulls with a Lagrangian certificate", "HiGHS through a native Rust binding"]
+crates = []
 problem = "Power plants with start-up costs and minimum outputs cannot be paid by one price per hour, so markets add side payments (uplift) charged back to consumers. How much uplift is paid depends on the pricing rule."
 approach = "Exact unit-commitment and pricing models on small systems with DC lines and transfer limits: locational marginal, convex-hull and average-incremental-cost prices, with exact unit hulls and a Lagrangian certificate, and each rule settled. HiGHS solves the linear and mixed-integer programs through a native Rust binding."
 results = [
@@ -213,8 +233,10 @@ subject = "Optimization"
 finding = "Portfolio models that hold at most K stocks, each solution checked independently. The investment test waits on CRSP data."
 stat = "4 × 10⁻¹⁷"
 stat_label = "largest CVaR disagreement with independent recomputation"
+methods = ["Mean-variance, perspective, CVaR, absolute-deviation and index-tracking models", "Cardinality constraints solved by HiGHS and SCIP", "Cutting-plane bounds, KKT checks and recomputation from returns"]
+crates = ["lp"]
 problem = "Does choosing a few stocks by optimization, rather than at random, lower the chance of trailing the market or Treasury bills, given that a few percent of firms account for all net stock-market gains?"
-approach = "Six formulations (mean–variance and its perspective reformulation, absolute deviation, CVaR, index tracking, a third-moment model), each solved by HiGHS or SCIP and checked independently: cutting-plane bounds, KKT conditions, recomputation from returns."
+approach = "Six formulations (mean-variance and its perspective reformulation, absolute deviation, CVaR, index tracking, a third-moment model), each solved by HiGHS or SCIP and checked independently: cutting-plane bounds, KKT conditions, recomputation from returns."
 results = [
   "On OR-Library data, solver values agree with independent recomputation (CVaR to 4 × 10⁻¹⁷); one frontier comparison misses its 5 × 10⁻¹¹ tolerance and is reported as a failure.",
   "No investment result yet: the test needs CRSP data that includes delisted firms, to avoid survivorship bias.",
@@ -233,6 +255,8 @@ subject = "Applied statistics"
 finding = "Monitors conflict and shipping reporting in seven regions and links related reports into incidents."
 stat = "68% vs 54%"
 stat_label = "correct: trained classifier against the keyword rules it replaced"
+methods = ["TF-IDF and logistic-regression text classifier", "Record linkage of reports into incidents", "Source reliability grading", "Regional indicators that report missing feeds as gaps"]
+crates = []
 problem = "Public reporting on conflicts and shipping arrives from hundreds of feeds of uneven reliability. Which reports describe the same event, and which regional indicators are active, silent or simply missing data?"
 approach = "A Rust engine collects 351 configured sources, grades source reliability, classifies each report with TF-IDF and logistic regression, links related reports into incidents and computes regional indicators. A failed feed is reported as a gap, not as inactivity. The front end is based on IRONSIGHT by Nobler Works."
 results = [

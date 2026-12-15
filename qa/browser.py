@@ -4,7 +4,7 @@
     python qa/browser.py [base-url] [--external]
 
 Checks, at widths 360, 390, 768 and 1440: no horizontal scroll; every
-nav target exists; the PDF link returns a PDF. --external
+nav target exists; a project opens and a crate marks its projects. --external
 also requests every outbound link. Screenshots go to qa/out/.
 """
 import sys, urllib.error, urllib.request
@@ -26,7 +26,7 @@ with sync_playwright() as pw:
     for W, H in [(360, 780), (390, 844), (768, 1024), (1440, 900)]:
         for scheme in ["light"]:
             pg = b.new_page(viewport={"width": W, "height": H}, color_scheme=scheme)
-            for page in ["", "resume.html"]:
+            for page in [""]:
                 pg.goto(base + page, wait_until="networkidle")
                 over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                 check(over <= 0, f"{W}px {scheme} /{page}: horizontal overflow {over}px")
@@ -39,8 +39,11 @@ with sync_playwright() as pw:
     for h in pg.eval_on_selector_all(".top nav a", "as => as.map(a => a.getAttribute('href'))"):
         if "#" in h:
             check(pg.locator(h[h.index("#"):]).count() == 1, f"nav target {h}")
-    r = pg.request.get(base + "Saimon-Islam-Resume.pdf")
-    check(r.ok and r.headers.get("content-type") == "application/pdf" and r.body()[:4] == b"%PDF", "résumé PDF downloads")
+    pg.click("#electric-fleet summary .n-what")
+    check(pg.eval_on_selector("#electric-fleet details", "d => d.open"), "project opens on click")
+    pg.click('.crate[data-crate="transversal"]')
+    on = pg.eval_on_selector_all(".tree .node.on", "ns => ns.map(n => n.id)")
+    check(set(on) == {"supplier-panels", "hypergraph-dualization", "metabolic-cut-sets"}, f"crate marks its projects: {on}")
     hrefs = sorted(set(pg.eval_on_selector_all("a[href^=http]", "as => as.map(a => a.href)")))
     b.close()
 

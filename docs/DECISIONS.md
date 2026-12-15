@@ -7,16 +7,19 @@ Each entry: the decision, the alternatives, the reason, the date. Superseded des
 - **Static pages generated from TOML** (2026-10-20). Alternatives: hand-written HTML (the résumé page
   and PDF drift apart); JSON rendered by JavaScript (content invisible without script, slower first
   paint). `tomllib` is in the standard library, so the build has no dependency.
-- **The PDF is printed from `resume.html`.** One source for both; the print stylesheet sets Letter
-  size and two pages.
-- **Consulting-deck layout** (2026-12-15, after the owner called the text-card version uninspired and its
-  copy verbose). Each section reads as a slide: a tracker, a one-sentence action title, the evidence, a source
-  line. The hero has a stat strip; the factory section has a numbered exhibit (Biq Mac held-out results); projects
-  are matrix rows (project, what it does, key result); experience is a timeline exhibit built from the résumé
-  dates. White page, navy titles, one blue accent for the claim, grey for comparisons; Source Serif 4 for titles
-  and figures, Inter for text, both OFL and self-hosted; no dark mode. Copy passes the prose skill's slop check.
-- **Card fields** are `finding` (one sentence), `stat` and `stat_label` (the key number and what it counts). The
-  write-up fields (problem, approach, results, limits) stay in `content/projects.toml` as their source.
+- **No résumé on the site** (2026-12-15, owner's instruction): contact is email, GitHub and LinkedIn only.
+  `content/resume.toml` feeds only the experience timeline.
+- **Projects first, as a tree** (2026-12-15, after the owner rejected the consulting-deck version: action
+  titles, stat strip, section numbers and big key numbers read as gimmicky and AI-written). The Optimization
+  Factory is the root node, linked to its repository, with its crates and the Biq Mac exhibit; its applications
+  hang from it. Selecting a crate marks the projects that use it. Each project shows its title (linked to its
+  site, else its code), one line on what it does and its methods; clicking opens the question, approach,
+  results, key result, limits and the owner's part. Plain section labels, no action titles.
+- **Experience timeline**: work, then education; bars coloured by country (palette checked for colour-blind
+  separation); labels are the role, with the organisation below. Inter only, white page, blue for links and
+  selection.
+- **Card fields** are `finding`, `methods`, `crates`, `stat` and `stat_label`, beside the write-up fields
+  (problem, approach, results, limits, contribution), which the opened project shows.
 - **Projects are listed in `content/projects.toml` order**, twelve at 2026-11-08, each with a `source`
   field naming the README section and revision it was copied from.
 - **Card numbers are checked against the origin README** (2026-11-08): `qa/sources.py` lists every

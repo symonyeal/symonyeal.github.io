@@ -1,10 +1,9 @@
 """Certificates for the built site: it is the image of content/ under build.py, its local links
-resolve, it carries no private contact detail, and the PDF transcribes the résumé."""
+resolve, it carries no private contact detail, and no résumé is published."""
 import re
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 
-import pypdf
 import build
 
 SITE = build.SITE
@@ -56,22 +55,10 @@ def test_every_project_is_complete():
 def test_no_private_contact_detail():
     for f in SITE.glob("*.html"):
         assert not PHONE.search(re.sub(r"<[^>]+>", " ", f.read_text(encoding="utf-8"))), f
-    assert not PHONE.search(pdf_text())
 
 
-def pdf_text():
-    return norm(" ".join(pg.extract_text() for pg in pypdf.PdfReader(SITE / build.PDF).pages))
-
-
-def test_pdf_transcribes_resume():
-    t = pdf_text()
-    assert len(pypdf.PdfReader(SITE / build.PDF).pages) <= 2
-    for x in build.CV["experience"] + build.CV["education"]:
-        for k in ("title", "degree", "org", "dates"):
-            if k in x: assert norm(x[k]) in t, x[k]
-    for x in build.CV["experience"]:
-        for pt in x["points"]:
-            assert norm(pt)[:40] in t, pt
+def test_no_resume_published():
+    assert not list(SITE.glob("*.pdf")) and not (SITE / "resume.html").exists()
 
 
 def test_stale_card_number_is_listed():
