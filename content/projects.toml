@@ -25,7 +25,7 @@ results = [
 limits = "One depot, identical vehicles, no time windows or driver shifts. Three of the seven benchmark instances remain bracketed, and the full-day battery schedule is not proved optimal. It is not TransLink’s operating plan."
 contribution = "Independent project: formulation, algorithms, validation and documentation."
 tags = ["mixed-integer programming", "column generation", "Lagrangian bounds", "Rust"]
-links = [["Repository", "https://github.com/symonyeal/Electric-Fleet-Optimization"]]
+links = [["Repository", "https://github.com/symonyeal/Optimization-Factory/tree/main/apps/fleet"]]
 source = "README, Results table (revision 8f07c5c); docs/results/README.md, Route 100"
 
 [[project]]
@@ -63,7 +63,7 @@ results = [
 limits = "Approvals only: not capacity, price or delivery record. The 40-basket result uses one data snapshot (2026-10-15). Research, not a purchasing recommendation."
 contribution = "Independent project: model, solver and enumeration pipeline, checks and interactive site."
 tags = ["hypergraph transversals", "integer programming", "enumeration", "Rust"]
-links = [["Interactive site", "https://symonyeal.github.io/Resilient-Supplier-Panels/"], ["Repository", "https://github.com/symonyeal/Resilient-Supplier-Panels"], ["Releases", "https://github.com/symonyeal/Resilient-Supplier-Panels/releases"]]
+links = [["Interactive site", "https://symonyeal.github.io/Resilient-Supplier-Panels/"], ["Repository", "https://github.com/symonyeal/Optimization-Factory/tree/main/apps/panels"], ["Releases", "https://github.com/symonyeal/Resilient-Supplier-Panels/releases"]]
 source = "README, short answer, three examples, Validation and benchmark note (f5280d6)"
 
 [[project]]
@@ -101,7 +101,7 @@ results = [
 limits = "Two reconstructions of one organism; no claim across organisms. Times are laptop measurements."
 contribution = "Independent project: enumeration code, independent checks and the search-node census."
 tags = ["hypergraph dualization", "metabolic networks", "exact arithmetic", "Rust"]
-links = [["Repository", "https://github.com/symonyeal/Minimal-Metabolic-Interventions"]]
+links = [["Repository", "https://github.com/symonyeal/Optimization-Factory/tree/main/apps/metabolic"]]
 source = "README, Background, Result and Limits (8ce45c4)"
 
 [[project]]
@@ -176,7 +176,7 @@ results = [
 limits = "Small systems; a research benchmark for price formation, not a market model."
 contribution = "Independent project: models, settlement, validation."
 tags = ["unit commitment", "convex hull pricing", "mixed-integer programming", "Rust"]
-links = [["Repository", "https://github.com/symonyeal/Electricity-Clearing-and-Pricing"]]
+links = [["Repository", "https://github.com/symonyeal/Optimization-Factory/tree/main/apps/power"]]
 source = "README, Background; docs/VALIDATION.md, Cases and Checks (12eb0d2)"
 
 [[project]]
@@ -194,7 +194,7 @@ results = [
 limits = "OR-Library universes contain survivors only and validate computation, not strategy."
 contribution = "Independent project: formulations, certificates and pre-registered test plan."
 tags = ["mixed-integer programming", "portfolio optimization", "CVaR", "Rust"]
-links = [["Repository", "https://github.com/symonyeal/Sparse-Portfolio-Optimization"]]
+links = [["Repository", "https://github.com/symonyeal/Optimization-Factory/tree/main/apps/portfolio"]]
 source = "README, Models and evidence; docs/results (5b706c1)"
 
 [[project]]
