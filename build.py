@@ -48,6 +48,7 @@ def head(title, desc, path):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -68,56 +69,118 @@ def foot():
 """
 
 
-def project(p):
-    """Card: title, year and subject, what it is and found, links. The full write-up stays in content/ and the repository."""
-    links = "".join(a(u, l) for l, u in p["links"])
-    return f"""<li class="card" id="{p['slug']}">
-<p class="meta">{e(p['subject'])} · {e(p['year'])}</p>
-<h3>{a(p['links'][0][1], p['title'])}</h3>
-<p>{e(p['headline'])}</p>
-<p class="links">{links}</p>
+WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def word(n):
+    return WORDS[n] if n < len(WORDS) else str(n)
+
+
+def slide(k, sid, tracker, title, body):
+    """One section in deck form: tracker, action title, body."""
+    return f"""<section id="{sid}" class="slide" aria-labelledby="{sid}-h">
+<p class="tracker"><span>{k:02d}</span>{e(tracker)}</p>
+<h2 id="{sid}-h">{e(title)}</h2>
+{body}
+</section>"""
+
+
+def matrix(ps):
+    """Projects as deck matrix rows: name, what it does, key result."""
+    def row(p):
+        links = "".join(a(u, l) for l, u in p["links"])
+        return f"""<li class="mrow" id="{p['slug']}">
+<div class="m-name"><h3>{a(p['links'][0][1], p['title'])}</h3><p class="meta">{e(p['subject'])} · {e(p['year'])}</p></div>
+<div class="m-what"><p>{e(p['finding'])}</p><p class="links">{links}</p></div>
+<div class="m-stat"><p class="fig">{e(p['stat'])}</p><p class="fig-l">{e(p['stat_label'])}</p></div>
 </li>"""
+    return ('<div class="matrix"><div class="mhead" aria-hidden="true"><span>Project</span><span>What it does</span>'
+            f'<span>Key result</span></div><ul>{"".join(row(p) for p in ps)}</ul></div>')
+
+
+def bars(x, k):
+    """Exhibit k: grouped horizontal bars of a share of n; the first row of each group is the claim."""
+    def group(g):
+        rows = "".join(
+            f'<div class="bar-row{" hi" if i == 0 else ""}"><span class="bar-k">{e(l)}</span>'
+            f'<span class="bar-track"><span class="bar" style="width:{100 * v / g["n"]:.1f}%"></span></span>'
+            f'<span class="bar-v">{v} of {g["n"]}</span></div>' for i, (l, v) in enumerate(g["values"]))
+        return f'<div class="bar-g"><p class="bar-gl">{e(g["label"])} <span>n = {g["n"]}</span></p>{rows}</div>'
+    return f"""<figure class="exhibit">
+<p class="ex-n">Exhibit {k}</p>
+<figcaption><p class="ex-t">{e(x['title'])}</p><p class="ex-s">{e(x['subtitle'])}</p></figcaption>
+{''.join(group(g) for g in x['group'])}
+<p class="src">{e(x['note'])} Source: {e(x['source'])}</p>
+</figure>"""
+
+
+def year(s, end):
+    """'Sep 2021' as a fractional year; 'Present' as end."""
+    if s.strip() == "Present":
+        return end
+    m, y = s.split()
+    return int(y) + MONTHS.index(m) / 12
+
+
+def timeline(k):
+    """Exhibit k: roles and degrees as bars on one year axis; highlighted organisations in the accent."""
+    rows = [(x, x["title"]) for x in CV["experience"]] + [(x, x["degree"]) for x in CV["education"] if "Exchange" not in x["degree"]]
+    spans = [[year(t, None) for t in x["dates"].split(" – ")] for x, _ in rows]
+    y0 = int(min(s for s, _ in spans))
+    y1 = int(max(s for s, _ in spans)) + 1
+    pos = lambda t: 100 * (t - y0) / (y1 - y0)
+    hi = P["sections"]["highlight"]
+
+    def row(x, what, s, t):
+        t = y1 if t is None else t
+        c = " hi" if any(h in x["org"] for h in hi) else ""
+        return (f'<li class="tl-row{c}"><div class="tl-k"><b>{e(x["org"])}</b><span>{e(what)}</span>'
+                f'<span class="when">{e(x["dates"])}</span></div><div class="tl-track"><span class="tl-bar" '
+                f'style="left:{pos(s):.2f}%;width:{pos(t) - pos(s):.2f}%"></span></div></li>')
+    ticks = "".join(f'<span style="left:{pos(y):.2f}%">{y}</span>' for y in range(y0, y1, 2))
+    return f"""<figure class="exhibit">
+<p class="ex-n">Exhibit {k}</p>
+<figcaption><p class="ex-t">Roles and degrees, {y0}–{y1 - 1}</p><p class="ex-s">Government roles in the accent</p></figcaption>
+<div class="tl-axis" aria-hidden="true"><div></div><div class="tl-ticks">{ticks}</div></div>
+<ul class="tl">{''.join(row(x, w, s, t) for (x, w), (s, t) in zip(rows, spans))}</ul>
+<p class="src">Source: {a('resume.html', 'résumé')}.</p>
+</figure>"""
 
 
 def index():
     assert all(p["subject"] in SUBJECTS for p in PR), "unknown subject"
-    when = lambda x, k: (f"<li><span class=\"when\">{e(x['dates'])}</span>"
-                         f"<span>{e(x[k])}, {e(x['org'])}</span></li>")
-    jobs = "".join(when(x, "title") for x in CV["experience"])
-    eds = "".join(when(x, "degree") for x in CV["education"])
-    intro = "".join(f"<p>{e(x)}</p>" for x in P["intro"])
+    apps, others = [p for p in PR if "app" in p], [p for p in PR if "app" not in p]
+    S = P["sections"]
+    stats = "".join(f'<li><p class="fig">{e(s["value"].format(projects=len(PR)))}</p><p class="fig-l">{e(s["label"])}</p></li>'
+                    for s in P["stat"])
+    intro = "".join(f"<p class=\"lede\">{e(x)}</p>" for x in P["intro"])
+    feats = "".join(f'<li><span class="k">{i:02d}</span><h3>{e(f["title"])}</h3><p>{e(f["text"])}</p></li>'
+                    for i, f in enumerate(FX["feature"], 1))
     desc = f"{P['name']}: {P['role'].lower()}, {P['location']}. Projects, experience and résumé."
+    factory = f"""<p class="deck">{e(FX['lead'])}</p>
+<div class="split">
+<ol class="points">{feats}</ol>
+{bars(FX['exhibit'], 1)}
+</div>
+<p class="links">{a(FX['repo'], 'Repository', 'btn')}{a(FX['algorithms'], 'Algorithm list')}</p>
+<h3 class="sub-h">Projects built on the factory</h3>
+{matrix(apps)}"""
+    exp = f"""{timeline(2)}
+<p class="links">{a('resume.html', 'Full résumé', 'btn')}{a(PDF, 'PDF')}</p>"""
     return head(f"{P['name']}", desc, "") + f"""<main id="main" class="wrap">
-<section class="intro" aria-labelledby="name">
+<section class="hero" aria-labelledby="name">
 {f'<img class="photo" src="{e(P["photo"])}" width="600" height="600" alt="Portrait of {e(P["name"])}">' if P['photo'] else ''}
+<p class="tracker">{e(P['role'])} · {e(P['location'])}</p>
 <h1 id="name">{e(P['name'])}</h1>
-<p class="role">{e(P['role'])} · {e(P['location'])}</p>
 {f'<p class="status">{e(P["status"])}</p>' if P['status'] else ''}
 {intro}
 <p class="links">{a('resume.html', 'Résumé', 'btn')}{a('mailto:' + P['email'], 'Email')}{a(P['github'], 'GitHub')}{a(P['linkedin'], 'LinkedIn')}</p>
+<ul class="stats">{stats}</ul>
 </section>
-
-<section id="factory" aria-labelledby="factory-h">
-<h2 id="factory-h">{e(FX['title'])}</h2>
-<div class="lead">{''.join(f'<p>{e(x)}</p>' for x in FX['lead'])}</div>
-<ul class="features">{''.join(f'<li><h3>{e(f["title"])}</h3><p>{e(f["text"])}</p></li>' for f in FX['feature'])}</ul>
-<p class="links">{a(FX['repo'], 'Repository', 'btn')}{a(FX['algorithms'], 'Algorithm list')}</p>
-<h3 class="sub-h">Applications built on it</h3>
-<ul class="grid">{''.join(project(p) for p in PR if 'app' in p)}</ul>
-</section>
-
-<section id="projects" aria-labelledby="projects-h">
-<h2 id="projects-h">Other projects</h2>
-<ul class="grid">{''.join(project(p) for p in PR if 'app' not in p)}</ul>
-</section>
-
-<section id="experience" aria-labelledby="exp-h">
-<h2 id="exp-h">Experience</h2>
-<ul class="cvlist">{jobs}</ul>
-<h2>Education</h2>
-<ul class="cvlist">{eds}</ul>
-<p class="links">{a('resume.html', 'Full résumé')}{a(PDF, 'PDF')}</p>
-</section>
+{slide(1, 'factory', FX['title'], FX['action'].format(apps=word(len(apps))), factory)}
+{slide(2, 'projects', 'Other projects', S['projects'].format(others=word(len(others)).capitalize()), matrix(others))}
+{slide(3, 'experience', 'Experience', S['experience'], exp)}
 </main>
 """ + foot()
 
@@ -164,8 +227,10 @@ def og():
     """The 1200×627 link-preview card, rendered by Edge."""
     return f"""<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="assets/style.css">
 <style>body{{margin:0;width:1200px;height:627px;display:flex;flex-direction:column;justify-content:center;padding:0 96px;box-sizing:border-box}}
-h1{{font-size:84px;margin:0 0 16px}}p{{font-size:34px;margin:0 0 12px;color:var(--muted)}}</style></head>
-<body><h1>{e(P['name'])}</h1><p>{e(P['role'])} · {e(P['location'])}</p><p>symonyeal.github.io</p></body></html>"""
+h1{{font-size:96px;margin:0 0 28px}}.tracker{{font-size:22px;margin:0 0 24px}}p{{font-size:32px;margin:0;max-width:30ch}}
+.u{{position:absolute;left:96px;right:96px;bottom:64px;border-top:3px solid var(--title);padding-top:16px;font-size:22px;color:var(--muted)}}</style></head>
+<body><p class="tracker">{e(P['role'])} · {e(P['location'])}</p><h1>{e(P['name'])}</h1><p>{e(P['intro'][0])}</p>
+<p class="u">symonyeal.github.io</p></body></html>"""
 
 
 def render():

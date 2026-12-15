@@ -4,12 +4,12 @@
     python qa/sources.py --cards    # only the cards
     python qa/sources.py --links    # only the links
 
-A card number is a number in a project's headline. It must appear in the README of the project's
+A card number is a number in a project's card (finding, stat and stat_label). It must appear in the README of the project's
 repository (HEAD); a number that does not is listed and the exit code is 1. Every outbound link in
 site/*.html must answer 200; LinkedIn answers 999 to non-browser clients and is skipped.
 
 Legend
-  H : headline    N : numbers in H    T : origin README text    GH : repository path in a project's links
+  H : card text   N : numbers in H    T : origin README text    GH : repository path in a project's links
 """
 import re
 import sys
@@ -25,7 +25,7 @@ GH = re.compile(r"^https://github\.com/(symonyeal/[\w.-]+)/?$")
 
 
 def numbers(h):
-    """Numbers of a headline as plain strings (no thousands commas); calendar years are not card numbers."""
+    """Numbers of a card as plain strings (no thousands commas); calendar years are not card numbers."""
     N = {m.rstrip(",").replace(",", "") for m in NUM.findall(h)}
     return sorted(n for n in N if not re.fullmatch(r"(19|20)\d\d", n))
 
@@ -53,7 +53,7 @@ def cards():
             print(f"FAIL {p['slug']}: README of {gh} not readable: {x}")
             bad += 1
             continue
-        m = missing(p["headline"], T)
+        m = missing(" ".join(p[k] for k in ("finding", "stat", "stat_label")), T)
         print(f"{'FAIL' if m else 'ok  '} {p['slug']}: " + (f"not in {gh} README: {', '.join(m)}" if m else "card numbers found"))
         bad += bool(m)
     return bad

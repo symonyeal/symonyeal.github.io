@@ -1,4 +1,4 @@
-# Who, what, and how to reach. Every statement here is supported by the résumé or a public repository.
+# Who, what, and how to reach. Statements come from the résumé or a public repository.
 
 name = "Saimon Islam"
 role = "Operations research and data analysis"
@@ -13,6 +13,31 @@ site = "https://symonyeal.github.io/"
 photo = ""
 status = ""
 
+# The opening line under the name. Short, first person, facts only.
 intro = [
-  "I’m a mathematician in Whitehorse working on optimization and applied statistics. I did my MSc in Mathematics at Simon Fraser University, with a thesis on the Fredman–Khachiyan algorithm for hypergraph dualization, then spent 2023 to 2025 as an analyst at the BC Ministry of Health. Since February 2026 I have managed HR information systems projects for the Government of Yukon.",
+  "I'm a mathematician. I write exact optimization software in Rust, and I manage HR systems projects for the Government of Yukon.",
 ]
+
+# The stat strip under the introduction. value is set large; {projects} is the number of projects listed.
+[[stat]]
+value = "MSc"
+label = "Mathematics (Operations Research), Simon Fraser University, 2024"
+
+[[stat]]
+value = "{projects}"
+label = "public projects with code, data and results"
+
+[[stat]]
+value = "100+"
+label = "Oracle SQL and SQR reports built for Yukon payroll, finance and HR"
+
+[[stat]]
+value = "$200M"
+label = "in annual anesthesia contracts analysed for the BC Ministry of Health"
+
+# Action titles for the sections below the factory. {others} is the number of projects without an `app` key, in words.
+[sections]
+projects = "{others} more projects publish interactive sites built on public data."
+experience = "I have worked in government analytics since 2023, first for the BC Ministry of Health and now for the Government of Yukon."
+# Timeline bars for these organisations are drawn in the accent.
+highlight = ["Government of Yukon", "Ministry of Health"]

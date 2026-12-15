@@ -12,7 +12,7 @@ Personal site: research projects, experience and a résumé with a PDF copy. [Si
 | `build.py` | content → `site/index.html`, `site/resume.html`; `--render` also writes the PDF and `site/og.png` |
 | `site/` | The published folder; `*.html`, the PDF and `og.png` are generated, commit them |
 | `tests/` | Pages match the content; local links resolve; no phone number; the PDF transcribes the résumé |
-| `qa/sources.py` | Card numbers must appear in the origin README; outbound links answer 200 (CI) |
+| `qa/sources.py` | Card numbers must appear in the origin README; outbound links answer 200 |
 | `qa/browser.py` | Edge checks: no horizontal scroll at 360–1440 px, navigation, PDF download, outbound links |
 
 ## Local preview
@@ -44,4 +44,4 @@ python qa/browser.py                 # with the local server running
 
 `python gate.py` runs the first two.
 
-Code: MIT. Text and résumé: © Saimon Islam. Font (Inter): SIL Open Font License (`site/assets/fonts/OFL.txt`).
+Code: MIT. Text and résumé: © Saimon Islam. Fonts: Inter (`site/assets/fonts/OFL.txt`) and Source Serif 4 (Adobe), both under the SIL Open Font License.

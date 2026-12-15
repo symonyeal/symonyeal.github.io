@@ -9,18 +9,19 @@ Each entry: the decision, the alternatives, the reason, the date. Superseded des
   paint). `tomllib` is in the standard library, so the build has no dependency.
 - **The PDF is printed from `resume.html`.** One source for both; the print stylesheet sets Letter
   size and two pages.
-- **One column, white page, Inter, one blue link colour** (2026-10-20, after the owner rejected the
-  serif, coloured and plain variants). Inter is OFL, self-hosted as a 48 kB latin subset; no font CDN.
-- **Project cards are text in a two-column grid.** Each card says what the project is and what it
-  found, in plain first person, with the numbers unchanged from the sources. The write-up fields
-  (problem, approach, results, limits) stay in `content/projects.toml` as the source of the headline.
-- **Structure follows the pyramid principle.** The introduction states degree, thesis, employment and
-  what the projects cover; each project leads with its finding.
+- **Consulting-deck layout** (2026-12-15, after the owner called the text-card version uninspired and its
+  copy verbose). Each section reads as a slide: a tracker, a one-sentence action title, the evidence, a source
+  line. The hero has a stat strip; the factory section has a numbered exhibit (Biq Mac held-out results); projects
+  are matrix rows (project, what it does, key result); experience is a timeline exhibit built from the résumé
+  dates. White page, navy titles, one blue accent for the claim, grey for comparisons; Source Serif 4 for titles
+  and figures, Inter for text, both OFL and self-hosted; no dark mode. Copy passes the prose skill's slop check.
+- **Card fields** are `finding` (one sentence), `stat` and `stat_label` (the key number and what it counts). The
+  write-up fields (problem, approach, results, limits) stay in `content/projects.toml` as their source.
 - **Projects are listed in `content/projects.toml` order**, twelve at 2026-11-08, each with a `source`
   field naming the README section and revision it was copied from.
 - **Card numbers are checked against the origin README** (2026-11-08): `qa/sources.py` lists every
-  headline number that the repository README at HEAD does not contain, and every outbound link that
-  does not answer 200. It runs in CI. A number that moves in a README fails the check, so the card is
+  card number that the repository README at HEAD does not contain, and every outbound link that
+  does not answer 200. It runs locally. A number that moves in a README fails the check, so the card is
   re-copied.
 
 ## Résumé
