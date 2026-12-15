@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saimon Islam</title>
-<meta name="description" content="Saimon Islam: operations research and data analysis, Whitehorse, YT. Projects, experience and résumé.">
+<meta name="description" content="Saimon Islam: operations research and data analysis, Whitehorse, YT. Projects and experience.">
 <link rel="canonical" href="https://symonyeal.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Saimon Islam">
-<meta property="og:description" content="Saimon Islam: operations research and data analysis, Whitehorse, YT. Projects, experience and résumé.">
+<meta property="og:description" content="Saimon Islam: operations research and data analysis, Whitehorse, YT. Projects and experience.">
 <meta property="og:url" content="https://symonyeal.github.io/">
 <meta property="og:image" content="https://symonyeal.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -16,106 +16,280 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top wrap">
-<a class="brand" href="./">Saimon Islam</a>
-<nav aria-label="Main"><a href="./#factory">Optimization Factory</a> <a href="./#projects">Projects</a> <a href="./#experience">Experience</a> <a href="resume.html">Résumé</a></nav>
+<div class="who"><a class="brand" href="./">Saimon Islam</a><p>I&#x27;m a mathematician. I write exact optimization software in Rust, and I manage HR systems projects for the Government of Yukon.</p></div>
+<nav aria-label="Main"><a href="#projects">Projects</a> <a href="#experience">Experience</a> <a href="mailto:symonyeal@gmail.com">Email</a> <a href="https://github.com/symonyeal" rel="noopener">GitHub</a> <a href="https://www.linkedin.com/in/saimon-islam-b9291292" rel="noopener">LinkedIn</a></nav>
 </header>
 <main id="main" class="wrap">
-<section class="hero" aria-labelledby="name">
-
-<p class="tracker">Operations research and data analysis · Whitehorse, YT</p>
-<h1 id="name">Saimon Islam</h1>
-
-<p class="lede">I&#x27;m a mathematician. I write exact optimization software in Rust, and I manage HR systems projects for the Government of Yukon.</p>
-<p class="links"><a href="resume.html" class="btn">Résumé</a><a href="mailto:symonyeal@gmail.com">Email</a><a href="https://github.com/symonyeal" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/saimon-islam-b9291292" rel="noopener">LinkedIn</a></p>
-<ul class="stats"><li><p class="fig">MSc</p><p class="fig-l">Mathematics (Operations Research), Simon Fraser University, 2024</p></li><li><p class="fig">11</p><p class="fig-l">public projects with code, data and results</p></li><li><p class="fig">100+</p><p class="fig-l">Oracle SQL and SQR reports built for Yukon payroll, finance and HR</p></li><li><p class="fig">$200M</p><p class="fig-l">in annual anesthesia contracts analysed for the BC Ministry of Health</p></li></ul>
-</section>
-<section id="factory" class="slide" aria-labelledby="factory-h">
-<p class="tracker"><span>01</span>Optimization Factory</p>
-<h2 id="factory-h">My optimization code lives in one Rust library, and seven of my projects run on it.</h2>
-<p class="deck">I write the algorithms myself and test each exact method against an independent one. LP, MILP and QP models go to HiGHS and SCIP through the same model layer.</p>
-<div class="split">
-<ol class="points"><li><span class="k">01</span><h3>Safe Rust</h3><p>Unsafe code appears only where the library calls HiGHS and SCIP. Selected proof steps are checked in Lean.</p></li><li><span class="k">02</span><h3>Shortest paths</h3><p>On a 13,776-state graph, a contraction-hierarchy query takes 120 µs. Dijkstra takes 704 µs.</p></li><li><span class="k">03</span><h3>Algorithms</h3><p>Branch-and-cut for Max-Cut, network simplex, branch-and-price for multicommodity flow, resource-constrained paths, MMCS and Fredman–Khachiyan dualization.</p></li></ol>
+<section id="projects" aria-labelledby="projects-h">
+<h2 id="projects-h">Projects</h2>
+<div class="root">
+<div class="root-node">
+<h3><a href="https://github.com/symonyeal/Optimization-Factory" rel="noopener">Optimization Factory</a></h3>
+<p>A Rust library for exact discrete and network optimization, with an LP, MILP and QP model layer over HiGHS and SCIP. The projects under it are its applications and share its code.</p>
+<p class="note">Every exact method is tested against an independent one: enumeration, a second algorithm or a HiGHS model.</p><p class="note">Unsafe Rust appears only where the library calls HiGHS and SCIP. Lean proofs cover selected steps.</p>
+<p class="links"><a href="https://github.com/symonyeal/Optimization-Factory" rel="noopener">Source code</a><a href="https://github.com/symonyeal/Optimization-Factory#algorithms" rel="noopener">Algorithm table</a></p>
+</div>
+<div class="root-grid">
+<div><p class="lab">Crates. Select one to mark the projects that use it.</p><ul class="crates"><li><button type="button" class="crate" data-crate="net" aria-pressed="false"><code>net</code><span>Shortest paths (Dijkstra, ALT, contraction hierarchies), network simplex, branch-and-price multicommodity flow, resource-constrained paths, vehicle routing</span></button></li><li><button type="button" class="crate" data-crate="discrete" aria-pressed="false"><code>discrete</code><span>Max-Cut branch-and-cut and semidefinite bound, QUBO, maximum independent set, quadratic assignment</span></button></li><li><button type="button" class="crate" data-crate="lp" aria-pressed="false"><code>lp</code><span>LP, MILP and QP model type, solved by HiGHS or SCIP, with a solution check</span></button></li><li><button type="button" class="crate" data-crate="transversal" aria-pressed="false"><code>transversal</code><span>Minimal transversals: MMCS, Berge, and the Fredman–Khachiyan FK-A and FK-B tests</span></button></li><li><button type="button" class="crate" data-crate="mip" aria-pressed="false"><code>mip</code><span>Races HiGHS, SCIP, CP-SAT and SAT configurations on every core; MIPLIB 2017 runner</span></button></li><li><button type="button" class="crate" data-crate="hyper" aria-pressed="false"><code>hyper</code><span>Weighted hypergraphs and Zhou&#x27;s ranking operator</span></button></li><li><button type="button" class="crate" data-crate="base" aria-pressed="false"><code>base</code><span>Shared digraph, label-setting search and random stream</span></button></li></ul></div>
 <figure class="exhibit">
-<p class="ex-n">Exhibit 1</p>
 <figcaption><p class="ex-t">On held-out Max-Cut instances, the factory proves more optima in 60 s than SCIP or HiGHS</p><p class="ex-s">Instances solved to proven optimality, of 258 held-out Biq Mac instances; 60 s each, one core</p></figcaption>
 <div class="bar-g"><p class="bar-gl">Sparse graphs <span>n = 64</span></p><div class="bar-row hi"><span class="bar-k">Optimization Factory</span><span class="bar-track"><span class="bar" style="width:65.6%"></span></span><span class="bar-v">42 of 64</span></div><div class="bar-row"><span class="bar-k">SCIP 10</span><span class="bar-track"><span class="bar" style="width:53.1%"></span></span><span class="bar-v">34 of 64</span></div><div class="bar-row"><span class="bar-k">HiGHS 1.15.1</span><span class="bar-track"><span class="bar" style="width:51.6%"></span></span><span class="bar-v">33 of 64</span></div></div><div class="bar-g"><p class="bar-gl">Dense graphs <span>n = 194</span></p><div class="bar-row hi"><span class="bar-k">Optimization Factory</span><span class="bar-track"><span class="bar" style="width:18.6%"></span></span><span class="bar-v">36 of 194</span></div><div class="bar-row"><span class="bar-k">SCIP 10</span><span class="bar-track"><span class="bar" style="width:6.7%"></span></span><span class="bar-v">13 of 194</span></div><div class="bar-row"><span class="bar-k">HiGHS 1.15.1</span><span class="bar-track"><span class="bar" style="width:6.2%"></span></span><span class="bar-v">12 of 194</span></div></div>
 <p class="src">Published specialist Max-Cut solvers remain faster. Source: Optimization-Factory, docs/BIQMAC.md, held-out results (2026-12-10).</p>
 </figure>
 </div>
-<p class="links"><a href="https://github.com/symonyeal/Optimization-Factory" class="btn" rel="noopener">Repository</a><a href="https://github.com/symonyeal/Optimization-Factory#algorithms" rel="noopener">Algorithm list</a></p>
-<h3 class="sub-h">Projects built on the factory</h3>
-<div class="matrix"><div class="mhead" aria-hidden="true"><span>Project</span><span>What it does</span><span>Key result</span></div><ul><li class="mrow" id="electric-fleet">
-<div class="m-name"><h3><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/fleet" rel="noopener">Electric Fleet Optimization</a></h3><p class="meta">Optimization · 2026</p></div>
-<div class="m-what"><p>Plans electric-vehicle routes with charging stops and proves how far each plan is from optimal.</p><p class="links"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/fleet" rel="noopener">Repository</a></p></div>
-<div class="m-stat"><p class="fig">3 of 4</p><p class="fig-l">proven optima shorter than the published benchmark value</p></div>
-</li><li class="mrow" id="supply-chain-cuts">
-<div class="m-name"><h3><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/supply" rel="noopener">Supply Chain Cuts</a></h3><p class="meta">Optimization · 2026</p></div>
-<div class="m-what"><p>Finds which losses of one country&#x27;s output would cut world battery or solar production by 25%.</p><p class="links"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/supply" rel="noopener">Repository</a></p></div>
-<div class="m-stat"><p class="fig">5</p><p class="fig-l">single points of failure in lithium-ion supply, all in China, if plants can switch chemistry</p></div>
-</li><li class="mrow" id="supplier-panels">
-<div class="m-name"><h3><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/panels" rel="noopener">Resilient Supplier Panels</a></h3><p class="meta">Optimization · 2026</p></div>
-<div class="m-what"><p>Picks USDA food suppliers so every product stays covered if any one supplier fails.</p><p class="links"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/panels" rel="noopener">Repository</a><a href="https://github.com/symonyeal/Optimization-Factory/releases?q=panels" rel="noopener">Releases</a></p></div>
-<div class="m-stat"><p class="fig">30 of 40</p><p class="fig-l">baskets have no such panel, because one product has a single approved supplier</p></div>
-</li><li class="mrow" id="hypergraph-dualization">
-<div class="m-name"><h3><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/dualization" rel="noopener">Hypergraph Dualization (MSc thesis)</a></h3><p class="meta">Discrete mathematics · 2023–2024</p></div>
-<div class="m-what"><p>My MSc thesis on symmetry in the Fredman–Khachiyan dualization algorithms, with corrected statements proved in Lean.</p><p class="links"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/dualization" rel="noopener">Repository</a><a href="https://github.com/symonyeal/Optimization-Factory/blob/main/apps/dualization/thesis/main.pdf" rel="noopener">Corrected thesis (PDF)</a></p></div>
-<div class="m-stat"><p class="fig">ε(7) = 3/7</p><p class="fig-l">frequency bound proved; the Fano plane attains it</p></div>
-</li><li class="mrow" id="metabolic-cut-sets">
-<div class="m-name"><h3><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/metabolic" rel="noopener">Minimal Metabolic Interventions</a></h3><p class="meta">Discrete mathematics · 2026</p></div>
-<div class="m-what"><p>Computes minimal cut sets of E. coli metabolic networks and measures where the search spends its time.</p><p class="links"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/metabolic" rel="noopener">Repository</a></p></div>
-<div class="m-stat"><p class="fig">79.3%</p><p class="fig-l">of search nodes on the combined-growth search sit in dead subtrees, not repeated states</p></div>
-</li><li class="mrow" id="electricity-pricing">
-<div class="m-name"><h3><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/power" rel="noopener">Electricity Clearing and Pricing</a></h3><p class="meta">Optimization · 2026</p></div>
-<div class="m-what"><p>Compares electricity-market pricing rules by the side payments each leaves, with the same dispatch.</p><p class="links"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/power" rel="noopener">Repository</a></p></div>
-<div class="m-stat"><p class="fig">$1,690 → $365</p><p class="fig-l">uplift on the FERC staff case, marginal against convex-hull pricing</p></div>
-</li><li class="mrow" id="sparse-portfolio">
-<div class="m-name"><h3><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/portfolio" rel="noopener">Sparse Portfolio Optimization</a></h3><p class="meta">Optimization · 2026</p></div>
-<div class="m-what"><p>Portfolio models that hold at most K stocks, each solution checked independently. The investment test waits on CRSP data.</p><p class="links"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/portfolio" rel="noopener">Repository</a></p></div>
-<div class="m-stat"><p class="fig">4 × 10⁻¹⁷</p><p class="fig-l">largest CVaR disagreement with independent recomputation</p></div>
-</li></ul></div>
+<ul class="tree"><li class="node" id="electric-fleet" data-crates="lp net">
+<details>
+<summary>
+<span class="n-head"><span class="n-title"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/fleet" rel="noopener">Electric Fleet Optimization</a></span><span class="meta">Optimization · 2026</span></span>
+<span class="n-what">Plans electric-vehicle routes with charging stops and proves how far each plan is from optimal.</span>
+<span class="n-methods"><span>Mixed-integer model on a station-path multigraph</span><span>Column generation with rounded capacity cuts</span><span>Lagrangian lower bounds at every exact pricing</span><span>Bus fleet sizing from a GTFS timetable by network flow</span></span>
+<p class="n-crates">Crates: <code>lp</code>, <code>net</code></p>
+<span class="more" aria-hidden="true"></span>
+</summary>
+<div class="n-body">
+<dl>
+<div><dt>Question</dt><dd>Electric vans and buses have limited range, so a plan must decide when and where each vehicle recharges as well as where it goes. The IEEE WCCI-2020 benchmark for electric-vehicle routing published values as upper bounds that were never verified optimal, and later heuristics report no lower bounds.</dd></div>
+<div><dt>Approach</dt><dd>A mixed-integer model on a station-path multigraph, bounded by a set-partitioning linear program solved by column generation with rounded capacity cuts; the Lagrangian bound is valid at every exact pricing. Every reported plan is replayed and every bound comes from an admitted result bundle, so each instance is labelled certified or bracketed. The same code schedules and charges TransLink’s Route 100 timetable (219 trips a day).</dd></div>
+<div><dt>Results</dt><dd><ul><li>E-n22-k4, E-n23-k3, E-n30-k3 and E-n33-k4 certified optimal. On E-n33-k4 the optimum, 840.15, is shorter than the published 869.89.</li><li>E-n51-k5, E-n76-k7 and E-n101-k8 are bracketed, with gaps of 24.6% to 33.0%.</li><li>Route 100: ignoring battery limits, 16 buses cover the timetable. With 250 kWh batteries, the best full-day schedule found uses 22 buses, with a 38.4% gap to its lower bound.</li></ul></dd></div>
+<div><dt>Key result</dt><dd><b>3 of 4</b> proven optima shorter than the published benchmark value</dd></div>
+<div><dt>Limits</dt><dd>One depot, identical vehicles, no time windows or driver shifts. Three of the seven benchmark instances remain bracketed, and the full-day battery schedule is not proved optimal. It is not TransLink’s operating plan.</dd></div>
+<div><dt>My part</dt><dd>Independent project: formulation, algorithms, validation and documentation.</dd></div>
+</dl>
+
+</div>
+</details>
+</li><li class="node" id="supply-chain-cuts" data-crates="">
+<details>
+<summary>
+<span class="n-head"><span class="n-title"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/supply" rel="noopener">Supply Chain Cuts</a></span><span class="meta">Optimization · 2026</span></span>
+<span class="n-what">Finds which losses of one country&#x27;s output would cut world battery or solar production by 25%.</span>
+<span class="n-methods"><span>Capacity network with a recourse linear program</span><span>Interdiction MILP built from the LP dual</span><span>Minimal cut sets enumerated three independent ways</span><span>Exact lower bound plus Monte Carlo for annual risk</span></span>
+
+<span class="more" aria-hidden="true"></span>
+</summary>
+<div class="n-body">
+<dl>
+<div><dt>Question</dt><dd>Batteries and solar panels pass through mines, refineries and factories in many countries. Which losses of one country’s output, alone or with up to two others, would cut world production by at least 25% over 24 months, and how often might that happen?</dd></div>
+<div><dt>Approach</dt><dd>A capacity network from mine to cell, built from 2024 production statistics and, where those are missing, export mass. A recourse linear program gives the least shortfall under each disruption. Minimal cut sets of up to three losses are enumerated three ways that share no code (an interdiction MILP built from the LP dual, a lattice search pruned by capacity dominance, exhaustive search), and their lists agree. Annual probability is bracketed by an exact lower bound plus a Monte Carlo residual.</dd></div>
+<div><dt>Results</dt><dd><ul><li>Batteries: five single weak points (cells, cathode material, anode material, graphite, lithium carbonate), assuming plants can switch between LFP and NCM chemistries; the fixed 50/50 mix has seven.</li><li>Solar: four single weak points (polysilicon, wafers, cells, modules).</li><li>If every export restriction recorded since 2012 were a complete shutdown, such a shortfall would occur in about 29% of years for batteries and 24% for solar. These are conditional scenarios, not forecasts.</li></ul></dd></div>
+<div><dt>Key result</dt><dd><b>5</b> single points of failure in lithium-ion supply, all in China, if plants can switch chemistry</dd></div>
+<div><dt>Limits</dt><dd>Much capacity outside China is estimated from export volumes. Actual plant switchability is unmeasured. Recorded export restrictions fail the predictive test.</dd></div>
+<div><dt>My part</dt><dd>Independent project: model, enumeration methods, data reconciliation, validation and interactive site.</dd></div>
+</dl>
+
+</div>
+</details>
+</li><li class="node" id="supplier-panels" data-crates="transversal">
+<details>
+<summary>
+<span class="n-head"><span class="n-title"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/panels" rel="noopener">Resilient Supplier Panels</a></span><span class="meta">Optimization · 2026</span></span>
+<span class="n-what">Picks USDA food suppliers so every product stays covered if any one supplier fails.</span>
+<span class="n-methods"><span>Panels as minimal transversals of a scenario hypergraph</span><span>Branch and bound for a smallest panel</span><span>Berge, FK-B and MMCS enumeration</span><span>A counting theorem that counts panels without listing them</span></span>
+<p class="n-crates">Crates: <code>transversal</code></p>
+<span class="more" aria-hidden="true"></span>
+</summary>
+<div class="n-body">
+<dl>
+<div><dt>Question</dt><dd>The USDA approves vendors for specific products before they may bid on its food purchases. A buyer wants a panel of suppliers that still covers every product in a basket after any one supplier fails. How small can it be, how many exist, and which suppliers cannot be replaced?</dd></div>
+<div><dt>Approach</dt><dd>Resilient panels are the minimal transversals of a scenario hypergraph. Branch and bound finds a smallest panel exactly (median 2 µs). Berge’s method and FK-B, from the author’s MSc thesis, and MMCS enumerate every minimal panel; a counting theorem counts them without listing. Separate code checks every panel against the USDA list, and an exhaustive search checks that the enumeration is complete.</dd></div>
+<div><dt>Results</dt><dd><ul><li>30 of 40 baskets have no resilient panel; each contains a product with only one approved supplier. Approving a second supplier, not choosing differently, fixes it.</li><li>In the other 10 baskets, 2 to 6 suppliers cover every product after any single failure.</li><li>Canned-goods example: 21 approved suppliers, a smallest panel of 2, and 1,284 minimal panels.</li></ul></dd></div>
+<div><dt>Key result</dt><dd><b>30 of 40</b> baskets have no such panel, because one product has a single approved supplier</dd></div>
+<div><dt>Limits</dt><dd>Approvals only: not capacity, price or delivery record. The 40-basket result uses one data snapshot (2026-10-15). Research, not a purchasing recommendation.</dd></div>
+<div><dt>My part</dt><dd>Independent project: model, solver and enumeration pipeline, checks and interactive site.</dd></div>
+</dl>
+<p class="links"><a href="https://github.com/symonyeal/Optimization-Factory/releases?q=panels" rel="noopener">Releases</a></p>
+</div>
+</details>
+</li><li class="node" id="hypergraph-dualization" data-crates="transversal">
+<details>
+<summary>
+<span class="n-head"><span class="n-title"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/dualization" rel="noopener">Hypergraph Dualization (MSc thesis)</a></span><span class="meta">Discrete mathematics · 2023–2024</span></span>
+<span class="n-what">My MSc thesis on symmetry in the Fredman–Khachiyan dualization algorithms, with corrected statements proved in Lean.</span>
+<span class="n-methods"><span>Fredman–Khachiyan algorithms FK-A and FK-B</span><span>Automorphism groups and symmetry of hypergraphs</span><span>Lean 4 and Mathlib proofs of the corrected statements</span><span>Python implementation checked against an independent oracle</span></span>
+<p class="n-crates">Crates: <code>transversal</code></p>
+<span class="more" aria-hidden="true"></span>
+</summary>
+<div class="n-body">
+<dl>
+<div><dt>Question</dt><dd>Given two hypergraphs, decide whether each is the transversal hypergraph of the other: list every minimal way to meet all of a family of sets, and prove the list complete. Whether this can be done in polynomial time is open. Fredman and Khachiyan’s algorithms FK-A and FK-B run in quasi-polynomial time, but FK-A slows on highly symmetric families.</dd></div>
+<div><dt>Approach</dt><dd>The thesis studies symmetry in hypergraphs and their transversals. The maintained repository implements FK-A and FK-B on one bitset model, checks their answers against an independent transversal oracle, and formalizes audited thesis statements and corrections in Lean 4 with Mathlib.</dd></div>
+<div><dt>Results</dt><dd><ul><li>Lean proofs distinguish exponential recursion-tree growth from a linear bound on distinct subproblems under the leftmost rule on the alternating trees.</li><li>The claim register separates proved results, finite checks, computations, cited results and open conjectures; the revised thesis applies the audited corrections.</li><li>The frequency bound ε(7) = 3/7 is proved, attained by the Fano plane.</li></ul></dd></div>
+<div><dt>Key result</dt><dd><b>ε(7) = 3/7</b> frequency bound proved; the Fano plane attains it</dd></div>
+<div><dt>Limits</dt><dd>Whether dualization is solvable in polynomial time remains open. The growth of the degree-sum rule’s distinct subproblems is also open; finite computations do not establish an asymptotic bound.</dd></div>
+<div><dt>My part</dt><dd>MSc thesis, Simon Fraser University, 2024 (senior supervisor: Tamon Stephen). The maintained Python implementation; the legacy implementation credits Saimon Islam and Lacey Liang.</dd></div>
+</dl>
+<p class="links"><a href="https://github.com/symonyeal/Optimization-Factory/blob/main/apps/dualization/thesis/main.pdf" rel="noopener">Corrected thesis (PDF)</a></p>
+</div>
+</details>
+</li><li class="node" id="metabolic-cut-sets" data-crates="transversal">
+<details>
+<summary>
+<span class="n-head"><span class="n-title"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/metabolic" rel="noopener">Minimal Metabolic Interventions</a></span><span class="meta">Discrete mathematics · 2026</span></span>
+<span class="n-what">Computes minimal cut sets of E. coli metabolic networks and measures where the search spends its time.</span>
+<span class="n-methods"><span>Elementary modes by exact double description</span><span>MMCS hitting-set enumeration with twins merged</span><span>Census of where the search spends its nodes</span><span>Checks against brute force, Berge, SHD and an LP oracle</span></span>
+<p class="n-crates">Crates: <code>transversal</code></p>
+<span class="more" aria-hidden="true"></span>
+</summary>
+<div class="n-body">
+<dl>
+<div><dt>Question</dt><dd>A minimal cut set of a metabolic network is a set of reactions whose removal blocks a target function, such as growth or ethanol export, and contains no smaller blocking set. Given the elementary modes carrying the target, the cut sets are the minimal hitting sets of their supports: a hypergraph dualization problem, usually solved by MMCS.</dd></div>
+<div><dt>Approach</dt><dd>Elementary modes of a BiGG model are enumerated in exact integer arithmetic; MMCS enumerates the minimal hitting sets with static twins merged; every enumerated family is checked against at least one independent enumerator (brute force, Berge, SHD or an LP cut oracle).</dd></div>
+<div><dt>Results</dt><dd><ul><li>BiGG e_coli_core: the 100,274 elementary modes are reproduced.</li><li>Dead subtrees hold 26% to 79% of search nodes across six instances (79.3% on the 38,391-node combined-growth search).</li><li>Reusing isomorphic states could save at most 7.1 percentage points beyond exact repeats, below the predeclared 1/6 threshold, so the study stopped there.</li></ul></dd></div>
+<div><dt>Key result</dt><dd><b>79.3%</b> of search nodes on the combined-growth search sit in dead subtrees, not repeated states</dd></div>
+<div><dt>Limits</dt><dd>Two reconstructions of one organism; no claim across organisms. Times are laptop measurements.</dd></div>
+<div><dt>My part</dt><dd>Independent project: enumeration code, independent checks and the search-node census.</dd></div>
+</dl>
+
+</div>
+</details>
+</li><li class="node" id="electricity-pricing" data-crates="">
+<details>
+<summary>
+<span class="n-head"><span class="n-title"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/power" rel="noopener">Electricity Clearing and Pricing</a></span><span class="meta">Optimization · 2026</span></span>
+<span class="n-what">Compares electricity-market pricing rules by the side payments each leaves, with the same dispatch.</span>
+<span class="n-methods"><span>Unit commitment as a mixed-integer program</span><span>Locational marginal, convex-hull and average-incremental-cost prices</span><span>Exact unit hulls with a Lagrangian certificate</span><span>HiGHS through a native Rust binding</span></span>
+
+<span class="more" aria-hidden="true"></span>
+</summary>
+<div class="n-body">
+<dl>
+<div><dt>Question</dt><dd>Power plants with start-up costs and minimum outputs cannot be paid by one price per hour, so markets add side payments (uplift) charged back to consumers. How much uplift is paid depends on the pricing rule.</dd></div>
+<div><dt>Approach</dt><dd>Exact unit-commitment and pricing models on small systems with DC lines and transfer limits: locational marginal, convex-hull and average-incremental-cost prices, with exact unit hulls and a Lagrangian certificate, and each rule settled. HiGHS solves the linear and mixed-integer programs through a native Rust binding.</dd></div>
+<div><dt>Results</dt><dd><ul><li>FERC staff case: marginal pricing posts $90/MWh at the peak with $1,690 uplift; convex-hull pricing posts $276/MWh with $365.</li><li>Outputs on 29 markets are pinned against the repository’s earlier implementation (revision ec91593), including seeded random markets, duration obligations, zero demand and infeasible minimum output.</li></ul></dd></div>
+<div><dt>Key result</dt><dd><b>$1,690 → $365</b> uplift on the FERC staff case, marginal against convex-hull pricing</dd></div>
+<div><dt>Limits</dt><dd>Small systems; a research benchmark for price formation, not a market model.</dd></div>
+<div><dt>My part</dt><dd>Independent project: models, settlement, validation.</dd></div>
+</dl>
+
+</div>
+</details>
+</li><li class="node" id="sparse-portfolio" data-crates="lp">
+<details>
+<summary>
+<span class="n-head"><span class="n-title"><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/portfolio" rel="noopener">Sparse Portfolio Optimization</a></span><span class="meta">Optimization · 2026</span></span>
+<span class="n-what">Portfolio models that hold at most K stocks, each solution checked independently. The investment test waits on CRSP data.</span>
+<span class="n-methods"><span>Mean-variance, perspective, CVaR, absolute-deviation and index-tracking models</span><span>Cardinality constraints solved by HiGHS and SCIP</span><span>Cutting-plane bounds, KKT checks and recomputation from returns</span></span>
+<p class="n-crates">Crates: <code>lp</code></p>
+<span class="more" aria-hidden="true"></span>
+</summary>
+<div class="n-body">
+<dl>
+<div><dt>Question</dt><dd>Does choosing a few stocks by optimization, rather than at random, lower the chance of trailing the market or Treasury bills, given that a few percent of firms account for all net stock-market gains?</dd></div>
+<div><dt>Approach</dt><dd>Six formulations (mean-variance and its perspective reformulation, absolute deviation, CVaR, index tracking, a third-moment model), each solved by HiGHS or SCIP and checked independently: cutting-plane bounds, KKT conditions, recomputation from returns.</dd></div>
+<div><dt>Results</dt><dd><ul><li>On OR-Library data, solver values agree with independent recomputation (CVaR to 4 × 10⁻¹⁷); one frontier comparison misses its 5 × 10⁻¹¹ tolerance and is reported as a failure.</li><li>No investment result yet: the test needs CRSP data that includes delisted firms, to avoid survivorship bias.</li></ul></dd></div>
+<div><dt>Key result</dt><dd><b>4 × 10⁻¹⁷</b> largest CVaR disagreement with independent recomputation</dd></div>
+<div><dt>Limits</dt><dd>OR-Library universes contain survivors only and validate computation, not strategy.</dd></div>
+<div><dt>My part</dt><dd>Independent project: formulations, certificates and pre-registered test plan.</dd></div>
+</dl>
+
+</div>
+</details>
+</li></ul>
+</div>
+<h3 class="group">Other projects</h3>
+<ul class="nodes"><li class="node" id="mma-rankings" data-crates="">
+<details>
+<summary>
+<span class="n-head"><span class="n-title"><a href="https://symonyeal.github.io/MMA-Career-Rankings/" rel="noopener">MMA Career Rankings</a></span><span class="meta">Applied statistics · 2026</span></span>
+<span class="n-what">Era-adjusted ratings for 34,150 fighters, ranked by career, peak and current form.</span>
+<span class="n-methods"><span>Whole-History Rating: Bayesian paired comparison over whole careers</span><span>Promotion strength shrunk toward the average where evidence is thin</span><span>Prequential evaluation and uncertainty intervals</span><span>Fighter identity resolved across data sources</span></span>
+
+<span class="more" aria-hidden="true"></span>
+</summary>
+<div class="n-body">
+<dl>
+<div><dt>Question</dt><dd>Ranking fighters across three decades and many promotions: rating scales drift upward over time, promotions differ in depth, and a short unbeaten record can look better than a long elite career.</dd></div>
+<div><dt>Approach</dt><dd>Whole-History Rating (Coulom, 2008) fitted to every career at once, so later results revalue earlier wins. Promotion weights are kept out of the rating and pulled toward the average where evidence is thin. The model is written in Rust; source acquisition and staging are in Python.</dd></div>
+<div><dt>Results</dt><dd><ul><li>81,643 rated fights and 34,150 rated fighters; whole-career coverage for 1,827 of 1,840 eligible fighters (99.3%).</li><li>Published All-time and Prime boards for men and women, with Current and weight-class boards for UFC fighters.</li><li>The site lets a reader filter boards by roster, weight class, board size and minimum rated bouts, and overlay fighters’ career arcs.</li></ul></dd></div>
+<div><dt>Key result</dt><dd><b>81,643</b> professional fights rated</dd></div>
+<div><dt>Limits</dt><dd>Not yet shown to predict fights better than a simpler rating; that test is open. Promotion labels are missing from 54% of rated fights.</dd></div>
+<div><dt>My part</dt><dd>Independent project: rating model, data assembly, release checks and interactive site.</dd></div>
+</dl>
+<p class="links"><a href="https://github.com/symonyeal/MMA-Career-Rankings" rel="noopener">Source code</a></p>
+</div>
+</details>
+</li><li class="node" id="canada-regional-profiles" data-crates="">
+<details>
+<summary>
+<span class="n-head"><span class="n-title"><a href="https://symonyeal.github.io/Canada-Regional-Profiles/" rel="noopener">Canada Regional Profiles</a></span><span class="meta">Applied statistics · 2026</span></span>
+<span class="n-what">Compares any Canadian place with similar places and its neighbours, from live Statistics Canada and OECD data.</span>
+<span class="n-methods"><span>Shift-share decomposition of payroll job change (Dunn, 1960)</span><span>Ranking within cohorts of comparable areas</span><span>Nearest-neighbour search for similar places</span><span>Live queries to Statistics Canada and OECD APIs</span></span>
+
+<span class="more" aria-hidden="true"></span>
+</summary>
+<div class="n-body">
+<dl>
+<div><dt>Question</dt><dd>How does a Canadian place compare with similar places, its neighbours and its province on population, jobs, income and housing, using only published official data?</dd></div>
+<div><dt>Approach</dt><dd>The page queries Statistics Canada and the OECD when a view opens and ships no downloaded observations. Places are ranked within cohorts of comparable areas; payroll job change from SEPH is split by shift-share (Dunn, 1960) into national growth, sector mix and regional shift; neighbours come from simplified 2021 boundaries.</dd></div>
+<div><dt>Results</dt><dd><ul><li>Compares a place with its five most similar areas, its neighbours or reader-selected peers.</li><li>Shift-share decomposition of payroll job change across 20 NAICS sectors for provinces and territories.</li><li>The selection and view are stored in a shareable URL.</li></ul></dd></div>
+<div><dt>Key result</dt><dd><b>20</b> NAICS sectors in the shift-share split of payroll job change</dd></div>
+<div><dt>Limits</dt><dd>Results depend on the live sources answering; annual comparisons use only years published for every area shown.</dd></div>
+<div><dt>My part</dt><dd>Independent project: data adapters, models, boundary processing and dashboard.</dd></div>
+</dl>
+<p class="links"><a href="https://github.com/symonyeal/Canada-Regional-Profiles" rel="noopener">Source code</a></p>
+</div>
+</details>
+</li><li class="node" id="renter-cost-burden" data-crates="">
+<details>
+<summary>
+<span class="n-head"><span class="n-title"><a href="https://symonyeal.github.io/Renter-Cost-Burden/" rel="noopener">Renter Cost Burden</a></span><span class="meta">Applied statistics · 2026</span></span>
+<span class="n-what">An atlas of renter shelter costs across Canada, from Census, Housing Survey, CMHC and CPI measures, each kept to its own population and period.</span>
+<span class="n-methods"><span>Census, Housing Survey, CMHC and CPI series, each kept to its own population</span><span>Maps from provinces down to communities</span><span>Suppressed and rounded cells shown as published</span></span>
+
+<span class="more" aria-hidden="true"></span>
+</summary>
+<div class="n-body">
+<dl>
+<div><dt>Question</dt><dd>How heavy are renters’ shelter costs across Canada, and how have rents moved against prices, using only Statistics Canada and CMHC measures?</dd></div>
+<div><dt>Approach</dt><dd>Census burden rates, the Canadian Housing Survey, CMHC’s rental survey and the CPI rent index, each kept with its own population and period. The site never divides one measure by another; suppressed cells stay empty.</dd></div>
+<div><dt>Results</dt><dd><ul><li>33.2% of renter households spent at least 30% of income on shelter in 2021, down from 40.0% in 2016; Census 2021 measured 2020 income, which included pandemic benefits.</li><li>From 2000 to 2025 the CPI rent index rose 68.6%, against 72.1% for all consumer prices.</li><li>Core housing need affected 22.0% of renter households in the ten provinces in 2024, unchanged from 2018.</li></ul></dd></div>
+<div><dt>Key result</dt><dd><b>5,161</b> communities mapped, with provinces, territories and metropolitan areas</dd></div>
+<div><dt>Limits</dt><dd>Each measure describes a different population and period; Census counts are randomly rounded, and small communities can show 0% burdened.</dd></div>
+<div><dt>My part</dt><dd>Independent project: data pipeline, atlas and interactive maps.</dd></div>
+</dl>
+<p class="links"><a href="https://github.com/symonyeal/Renter-Cost-Burden" rel="noopener">Source code</a></p>
+</div>
+</details>
+</li><li class="node" id="open-source-watch" data-crates="">
+<details>
+<summary>
+<span class="n-head"><span class="n-title"><a href="https://symonyeal.github.io/Open-Source-Watch/" rel="noopener">Open-Source Watch</a></span><span class="meta">Applied statistics · 2026</span></span>
+<span class="n-what">Monitors conflict and shipping reporting in seven regions and links related reports into incidents.</span>
+<span class="n-methods"><span>TF-IDF and logistic-regression text classifier</span><span>Record linkage of reports into incidents</span><span>Source reliability grading</span><span>Regional indicators that report missing feeds as gaps</span></span>
+
+<span class="more" aria-hidden="true"></span>
+</summary>
+<div class="n-body">
+<dl>
+<div><dt>Question</dt><dd>Public reporting on conflicts and shipping arrives from hundreds of feeds of uneven reliability. Which reports describe the same event, and which regional indicators are active, silent or simply missing data?</dd></div>
+<div><dt>Approach</dt><dd>A Rust engine collects 351 configured sources, grades source reliability, classifies each report with TF-IDF and logistic regression, links related reports into incidents and computes regional indicators. A failed feed is reported as a gap, not as inactivity. The front end is based on IRONSIGHT by Nobler Works.</dd></div>
+<div><dt>Results</dt><dd><ul><li>Keyword rules scored 54% on 200 labelled observations; the trained classifier reached 68% under cross-validation and replaced them.</li><li>Incident linkage cut unusual-activity flags from 64 to 38 while keeping 10 of the 13 real ones (rerun 2026-11-07).</li><li>A filter for permanent heat sources cut one satellite strike indicator from 228 events to 42.</li></ul></dd></div>
+<div><dt>Key result</dt><dd><b>68% vs 54%</b> correct: trained classifier against the keyword rules it replaced</dd></div>
+<div><dt>Limits</dt><dd>Each item is a source’s claim; a reliability grade does not establish its truth. Rare event types remain weak, and 12% of stored texts were never translated.</dd></div>
+<div><dt>My part</dt><dd>Independent project built on the IRONSIGHT front end: engine, collection, classification, linkage and validation.</dd></div>
+</dl>
+<p class="links"><a href="https://github.com/symonyeal/Open-Source-Watch" rel="noopener">Source code</a><a href="https://github.com/NoblerWorks-HQ/IRONSIGHT" rel="noopener">IRONSIGHT</a></p>
+</div>
+</details>
+</li></ul>
 </section>
-<section id="projects" class="slide" aria-labelledby="projects-h">
-<p class="tracker"><span>02</span>Other projects</p>
-<h2 id="projects-h">Four more projects publish interactive sites built on public data.</h2>
-<div class="matrix"><div class="mhead" aria-hidden="true"><span>Project</span><span>What it does</span><span>Key result</span></div><ul><li class="mrow" id="mma-rankings">
-<div class="m-name"><h3><a href="https://symonyeal.github.io/MMA-Career-Rankings/" rel="noopener">MMA Career Rankings</a></h3><p class="meta">Applied statistics · 2026</p></div>
-<div class="m-what"><p>Era-adjusted ratings for 34,150 fighters, ranked by career, peak and current form.</p><p class="links"><a href="https://symonyeal.github.io/MMA-Career-Rankings/" rel="noopener">Interactive site</a><a href="https://github.com/symonyeal/MMA-Career-Rankings" rel="noopener">Repository</a></p></div>
-<div class="m-stat"><p class="fig">81,643</p><p class="fig-l">professional fights rated</p></div>
-</li><li class="mrow" id="canada-regional-profiles">
-<div class="m-name"><h3><a href="https://symonyeal.github.io/Canada-Regional-Profiles/" rel="noopener">Canada Regional Profiles</a></h3><p class="meta">Applied statistics · 2026</p></div>
-<div class="m-what"><p>Compares any Canadian place with similar places and its neighbours, from live Statistics Canada and OECD data.</p><p class="links"><a href="https://symonyeal.github.io/Canada-Regional-Profiles/" rel="noopener">Dashboard</a><a href="https://github.com/symonyeal/Canada-Regional-Profiles" rel="noopener">Repository</a></p></div>
-<div class="m-stat"><p class="fig">20</p><p class="fig-l">NAICS sectors in the shift-share split of payroll job change</p></div>
-</li><li class="mrow" id="renter-cost-burden">
-<div class="m-name"><h3><a href="https://symonyeal.github.io/Renter-Cost-Burden/" rel="noopener">Renter Cost Burden</a></h3><p class="meta">Applied statistics · 2026</p></div>
-<div class="m-what"><p>An atlas of renter shelter costs across Canada, from Census, Housing Survey, CMHC and CPI measures, each kept to its own population and period.</p><p class="links"><a href="https://symonyeal.github.io/Renter-Cost-Burden/" rel="noopener">Interactive site</a><a href="https://github.com/symonyeal/Renter-Cost-Burden" rel="noopener">Repository</a></p></div>
-<div class="m-stat"><p class="fig">5,161</p><p class="fig-l">communities mapped, with provinces, territories and metropolitan areas</p></div>
-</li><li class="mrow" id="open-source-watch">
-<div class="m-name"><h3><a href="https://symonyeal.github.io/Open-Source-Watch/" rel="noopener">Open-Source Watch</a></h3><p class="meta">Applied statistics · 2026</p></div>
-<div class="m-what"><p>Monitors conflict and shipping reporting in seven regions and links related reports into incidents.</p><p class="links"><a href="https://symonyeal.github.io/Open-Source-Watch/" rel="noopener">Dashboard</a><a href="https://github.com/symonyeal/Open-Source-Watch" rel="noopener">Repository</a><a href="https://github.com/NoblerWorks-HQ/IRONSIGHT" rel="noopener">IRONSIGHT</a></p></div>
-<div class="m-stat"><p class="fig">68% vs 54%</p><p class="fig-l">correct: trained classifier against the keyword rules it replaced</p></div>
-</li></ul></div>
-</section>
-<section id="experience" class="slide" aria-labelledby="experience-h">
-<p class="tracker"><span>03</span>Experience</p>
-<h2 id="experience-h">I have worked in government analytics since 2023, first for the BC Ministry of Health and now for the Government of Yukon.</h2>
-<figure class="exhibit">
-<p class="ex-n">Exhibit 2</p>
-<figcaption><p class="ex-t">Roles and degrees, 2015–2026</p><p class="ex-s">Government roles in the accent</p></figcaption>
+<section id="experience" aria-labelledby="exp-h">
+<h2 id="exp-h">Experience</h2>
+<figure class="timeline" style="--step:16.6667%">
+<ul class="legend"><li><i style="background:#1d4ed8"></i>Canada</li><li><i style="background:#e07b00"></i>United States</li><li><i style="background:#0e9f6e"></i>Bangladesh</li><li><i style="background:#6b7280"></i>United Kingdom</li></ul>
 <div class="tl-axis" aria-hidden="true"><div></div><div class="tl-ticks"><span style="left:0.00%">2015</span><span style="left:16.67%">2017</span><span style="left:33.33%">2019</span><span style="left:50.00%">2021</span><span style="left:66.67%">2023</span><span style="left:83.33%">2025</span></div></div>
-<ul class="tl"><li class="tl-row hi"><div class="tl-k"><b>Government of Yukon, Public Service Commission</b><span>Enterprise Project Manager, Human Resource Information Systems (HRIS)</span><span class="when">Feb 2026 – Present</span></div><div class="tl-track"><span class="tl-bar" style="left:92.36%;width:7.64%"></span></div></li><li class="tl-row hi"><div class="tl-k"><b>Ministry of Health, British Columbia</b><span>Compensation Analyst, Alternative Payment Program</span><span class="when">Oct 2024 – Mar 2025</span></div><div class="tl-track"><span class="tl-bar" style="left:81.25%;width:3.47%"></span></div></li><li class="tl-row hi"><div class="tl-k"><b>Ministry of Health, British Columbia</b><span>Co-op Level II, Compensation Policy and Programs, HSWBS</span><span class="when">May 2023 – Apr 2024</span></div><div class="tl-track"><span class="tl-bar" style="left:69.44%;width:7.64%"></span></div></li><li class="tl-row"><div class="tl-k"><b>Simon Fraser University</b><span>Graduate Research and Teaching Assistant</span><span class="when">Sep 2021 – Apr 2024</span></div><div class="tl-track"><span class="tl-bar" style="left:55.56%;width:21.53%"></span></div></li><li class="tl-row"><div class="tl-k"><b>Antiterrorism Assistance Program, U.S. Department of State</b><span>Training Assistant, Office of Antiterrorism Assistance</span><span class="when">Dec 2020 – Sep 2021</span></div><div class="tl-track"><span class="tl-bar" style="left:49.31%;width:6.25%"></span></div></li><li class="tl-row"><div class="tl-k"><b>Incepta Pharmaceuticals Ltd</b><span>Business Development Analyst</span><span class="when">Sep 2019 – Nov 2020</span></div><div class="tl-track"><span class="tl-bar" style="left:38.89%;width:9.72%"></span></div></li><li class="tl-row"><div class="tl-k"><b>Simon Fraser University</b><span>MSc in Mathematics (Operations Research)</span><span class="when">Sep 2021 – Dec 2024</span></div><div class="tl-track"><span class="tl-bar" style="left:55.56%;width:27.08%"></span></div></li><li class="tl-row"><div class="tl-k"><b>Washington and Lee University</b><span>BSc in Mathematics, minor in Film Studies</span><span class="when">Aug 2015 – May 2019</span></div><div class="tl-track"><span class="tl-bar" style="left:4.86%;width:31.25%"></span></div></li></ul>
-<p class="src">Source: <a href="resume.html">résumé</a>.</p>
+<ul class="tl"><li class="tl-g">Work</li><li class="tl-row"><div class="tl-k"><b>Enterprise Project Manager, Human Resource Information Systems (HRIS)</b><span>Government of Yukon, Public Service Commission</span></div><div class="tl-track"><span class="tl-bar" title="Feb 2026 – Present, Canada" style="left:92.36%;width:7.64%;background:#1d4ed8"></span></div></li><li class="tl-row"><div class="tl-k"><b>Compensation Analyst, Alternative Payment Program</b><span>Ministry of Health, British Columbia</span></div><div class="tl-track"><span class="tl-bar" title="Oct 2024 – Mar 2025, Canada" style="left:81.25%;width:3.47%;background:#1d4ed8"></span></div></li><li class="tl-row"><div class="tl-k"><b>Co-op Level II, Compensation Policy and Programs, HSWBS</b><span>Ministry of Health, British Columbia</span></div><div class="tl-track"><span class="tl-bar" title="May 2023 – Apr 2024, Canada" style="left:69.44%;width:7.64%;background:#1d4ed8"></span></div></li><li class="tl-row"><div class="tl-k"><b>Graduate Research and Teaching Assistant</b><span>Simon Fraser University</span></div><div class="tl-track"><span class="tl-bar" title="Sep 2021 – Apr 2024, Canada" style="left:55.56%;width:21.53%;background:#1d4ed8"></span></div></li><li class="tl-row"><div class="tl-k"><b>Training Assistant, Office of Antiterrorism Assistance</b><span>Antiterrorism Assistance Program, U.S. Department of State</span></div><div class="tl-track"><span class="tl-bar" title="Dec 2020 – Sep 2021, Bangladesh" style="left:49.31%;width:6.25%;background:#0e9f6e"></span></div></li><li class="tl-row"><div class="tl-k"><b>Business Development Analyst</b><span>Incepta Pharmaceuticals Ltd</span></div><div class="tl-track"><span class="tl-bar" title="Sep 2019 – Nov 2020, Bangladesh" style="left:38.89%;width:9.72%;background:#0e9f6e"></span></div></li><li class="tl-g">Education</li><li class="tl-row"><div class="tl-k"><b>MSc in Mathematics (Operations Research)</b><span>Simon Fraser University</span></div><div class="tl-track"><span class="tl-bar" title="Sep 2021 – Dec 2024, Canada" style="left:55.56%;width:27.08%;background:#1d4ed8"></span></div></li><li class="tl-row"><div class="tl-k"><b>BSc in Mathematics, minor in Film Studies</b><span>Washington and Lee University</span></div><div class="tl-track"><span class="tl-bar" title="Aug 2015 – May 2019, United States" style="left:4.86%;width:31.25%;background:#e07b00"></span></div></li><li class="tl-row"><div class="tl-k"><b>Exchange Semester, Center for International Education, W&amp;L</b><span>University of Edinburgh</span></div><div class="tl-track"><span class="tl-bar" title="Aug 2018 – Dec 2018, United Kingdom" style="left:29.86%;width:2.78%;background:#6b7280"></span></div></li></ul>
 </figure>
-<p class="links"><a href="resume.html" class="btn">Full résumé</a><a href="Saimon-Islam-Resume.pdf">PDF</a></p>
 </section>
 </main>
 <footer class="foot wrap">
-<p><a href="mailto:symonyeal@gmail.com">symonyeal@gmail.com</a> · <a href="https://github.com/symonyeal" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/saimon-islam-b9291292" rel="noopener">LinkedIn</a> · <a href="https://github.com/symonyeal/symonyeal.github.io" rel="noopener">Source</a></p>
+<p><a href="mailto:symonyeal@gmail.com">symonyeal@gmail.com</a> · <a href="https://github.com/symonyeal" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/saimon-islam-b9291292" rel="noopener">LinkedIn</a> · <a href="https://github.com/symonyeal/symonyeal.github.io" rel="noopener">Site source</a></p>
 </footer>
+<script src="assets/tree.js"></script>
 </body>
 </html>
