@@ -63,7 +63,7 @@ results = [
 limits = "Approvals only: not capacity, price or delivery record. The 40-basket result uses one data snapshot (2026-10-15). Research, not a purchasing recommendation."
 contribution = "Independent project: model, solver and enumeration pipeline, checks and interactive site."
 tags = ["hypergraph transversals", "integer programming", "enumeration", "Rust"]
-links = [["Interactive site", "https://symonyeal.github.io/Resilient-Supplier-Panels/"], ["Repository", "https://github.com/symonyeal/Optimization-Factory/tree/main/apps/panels"], ["Releases", "https://github.com/symonyeal/Resilient-Supplier-Panels/releases"]]
+links = [["Repository", "https://github.com/symonyeal/Optimization-Factory/tree/main/apps/panels"], ["Releases", "https://github.com/symonyeal/Optimization-Factory/releases?q=panels"]]
 source = "README, short answer, three examples, Validation and benchmark note (f5280d6)"
 
 [[project]]
