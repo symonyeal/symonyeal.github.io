@@ -175,7 +175,7 @@ results = [
 limits = "Results depend on the live sources answering; annual comparisons use only years published for every area shown."
 contribution = "Independent project: data adapters, models, boundary processing and dashboard."
 tags = ["regional economics", "shift-share", "official statistics", "JavaScript", "Rust"]
-links = [["Dashboard", "https://symonyeal.github.io/Canada-Regional-Profiles/"], ["Repository", "https://github.com/symonyeal/Canada-Regional-Profiles"]]
+links = [["Dashboard", "https://symonyeal.github.io/Canada-Data-Factory/regions/"], ["Repository", "https://github.com/symonyeal/Canada-Data-Factory/tree/main/apps/regions"]]
 source = "README, introduction, Dashboard views and definitions (6b0cb39)"
 
 [[project]]
@@ -198,7 +198,7 @@ results = [
 limits = "Each measure describes a different population and period; Census counts are randomly rounded, and small communities can show 0% burdened."
 contribution = "Independent project: data pipeline, atlas and interactive maps."
 tags = ["official statistics", "housing", "census data", "Rust"]
-links = [["Interactive site", "https://symonyeal.github.io/Renter-Cost-Burden/"], ["Repository", "https://github.com/symonyeal/Renter-Cost-Burden"]]
+links = [["Interactive site", "https://symonyeal.github.io/Canada-Data-Factory/rent/"], ["Repository", "https://github.com/symonyeal/Canada-Data-Factory/tree/main/apps/rent"]]
 source = "README, Findings and Definitions and limits (main, 2026-11-07)"
 
 [[project]]
