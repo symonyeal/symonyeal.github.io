@@ -8,19 +8,6 @@ github = "https://github.com/symonyeal"
 linkedin = "https://www.linkedin.com/in/saimon-islam-b9291292"
 site = "https://symonyeal.github.io/"
 
-# Optional. photo: a square image under site/img/ (e.g. "img/portrait.webp", 600×600);
-# status: one line under the role, e.g. the LinkedIn headline. Empty strings show nothing.
-photo = ""
-status = ""
-
-# The opening line under the name. Short, first person, facts only.
 intro = [
-  "I'm a mathematician. I write exact optimization software in Rust, and I manage HR systems projects for the Government of Yukon.",
+  "I'm a mathematician based in Whitehorse. I build optimization solvers in Rust and use public data to study how Canadian communities change.",
 ]
-
-# Experience timeline: bar colour by country, read from each entry's `place`.
-[countries]
-"Canada" = { codes = ["YT", "BC"], colour = "#1d4ed8" }
-"United States" = { codes = ["VA"], colour = "#e07b00" }
-"Bangladesh" = { codes = ["Bangladesh"], colour = "#0e9f6e" }
-"United Kingdom" = { codes = ["UK"], colour = "#6b7280" }

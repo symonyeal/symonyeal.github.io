@@ -11,7 +11,7 @@ import sys, urllib.error, urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-base = next((x for x in sys.argv[1:] if x.startswith("http")), "http://127.0.0.1:8765/")
+base = next((x for x in sys.argv[1:] if x.startswith(("http", "file:"))), "http://127.0.0.1:8765/")
 out = Path(__file__).parent / "out"; out.mkdir(exist_ok=True)
 fail = []
 
@@ -39,6 +39,7 @@ with sync_playwright() as pw:
     for h in pg.eval_on_selector_all(".top nav a", "as => as.map(a => a.getAttribute('href'))"):
         if "#" in h:
             check(pg.locator(h[h.index("#"):]).count() == 1, f"nav target {h}")
+    pg.click(".app .browse > summary")
     pg.click("#electric-fleet summary .n-what")
     check(pg.eval_on_selector("#electric-fleet details", "d => d.open"), "project opens on click")
     pg.click('.crate[data-crate="transversal"]')

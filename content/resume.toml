@@ -7,6 +7,7 @@ availability = "No sponsorship required · Willing to relocate"
 
 [[experience]]
 org = "Government of Yukon, Public Service Commission"
+employer = "Government of Yukon"
 place = "Whitehorse, YT"
 title = "Enterprise Project Manager, Human Resource Information Systems (HRIS)"
 dates = "Feb 2026 – Present"
@@ -19,6 +20,7 @@ points = [
 
 [[experience]]
 org = "Ministry of Health, British Columbia"
+employer = "Government of British Columbia"
 place = "Vancouver, BC"
 title = "Compensation Analyst, Alternative Payment Program"
 dates = "Oct 2024 – Mar 2025"
@@ -34,6 +36,7 @@ points = [
 
 [[experience]]
 org = "Ministry of Health, British Columbia"
+employer = "Government of British Columbia"
 place = "Victoria, BC"
 title = "Co-op Level II, Compensation Policy and Programs, HSWBS"
 dates = "May 2023 – Apr 2024"
@@ -60,6 +63,7 @@ points = [
 
 [[experience]]
 org = "Antiterrorism Assistance Program, U.S. Department of State"
+employer = "U.S. Department of State"
 place = "Dhaka, Bangladesh"
 title = "Training Assistant, Office of Antiterrorism Assistance"
 dates = "Dec 2020 – Sep 2021"
@@ -72,6 +76,7 @@ points = [
 
 [[experience]]
 org = "Incepta Pharmaceuticals Ltd"
+employer = "Incepta Pharmaceuticals"
 place = "Dhaka, Bangladesh"
 title = "Business Development Analyst"
 dates = "Sep 2019 – Nov 2020"

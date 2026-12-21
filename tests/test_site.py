@@ -47,7 +47,7 @@ def test_local_links_resolve():
 
 def test_every_project_is_complete():
     for p in build.PR:
-        assert p["subject"] in build.SUBJECTS
+        assert p["title"] and p["finding"]
         assert p["links"] and all(u.startswith("https://") for _, u in p["links"])
         assert any("github.com/symonyeal/" in u for _, u in p["links"])
 
@@ -66,3 +66,16 @@ def test_stale_card_number_is_listed():
     assert sources.missing("81,616 fights; 99.4% of 1,837", "81,643 fights; 99.3% of 1,840") == ["1837", "81616", "99.4"]
     assert sources.missing("2026: 30 of 40 baskets, 2 µs", "30 of 40 baskets; median 2 µs") == []
     assert sources.missing("1.5 hours", "11.5 hours or 1.55") == ["1.5"]
+
+
+def test_homepage():
+    html = build.index()
+    assert html.index("Optimization Factory") < html.index("Canada Data Factory") < html.index("Other projects")
+    assert "HR systems" not in html
+    assert html.count("Government of British Columbia") == 1
+    assert "2023–24" in html and "2024–25" in html
+    assert all(x["title"] not in html for x in build.CV["experience"])
+    for p in build.PR:
+        assert html.count(f'id="{p["slug"]}"') == 1
+    assert html.count('data-crates=') == 11
+    assert len(build.FX["canada"]["moves"]) == 26

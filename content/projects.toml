@@ -1,4 +1,4 @@
-# One [[project]] per repository, in display order. Every number is copied from the
+# One [[project]] per application or independent project, in display order. Copy numbers from the
 # repository's README or site; each entry names where it came from in `source`.
 #
 # Fields
@@ -8,7 +8,7 @@
 #   stat, stat_label   the key number and what it counts (shown when the project is opened)
 #   methods     bullets: the methods and models used
 #   crates      Optimization Factory crates the project uses or shares code with
-#   problem, approach, results, limits   the write-up (not shown on the site; the source for finding and stat)
+#   problem, approach, results, limits   the write-up (shown on expansion; the source for finding and stat)
 #   contribution  what the author did
 #   links       [label, url] pairs; the first is the primary action
 
@@ -18,7 +18,7 @@ app = "fleet"
 title = "Electric Fleet Optimization"
 year = "2026"
 subject = "Optimization"
-finding = "Plans electric-vehicle routes with charging stops and proves how far each plan is from optimal."
+finding = "Plans electric-vehicle routes with charging stops and bounds how far each plan is from optimal."
 stat = "3 of 4"
 stat_label = "proven optima shorter than the published benchmark value"
 methods = ["Mixed-integer model on a station-path multigraph", "Column generation with rounded capacity cuts", "Lagrangian lower bounds at every exact pricing", "Bus fleet sizing from a GTFS timetable by network flow"]
@@ -43,7 +43,7 @@ title = "Supply Chain Cuts"
 year = "2026"
 subject = "Optimization"
 finding = "Finds which losses of one country's output would cut world battery or solar production by 25%."
-stat = "5"
+stat = "Five"
 stat_label = "single points of failure in lithium-ion supply, all in China, if plants can switch chemistry"
 methods = ["Capacity network with a recourse linear program", "Interdiction MILP built from the LP dual", "Minimal cut sets enumerated three independent ways", "Exact lower bound plus Monte Carlo for annual risk"]
 crates = []
@@ -114,7 +114,7 @@ app = "metabolic"
 title = "Minimal Metabolic Interventions"
 year = "2026"
 subject = "Discrete mathematics"
-finding = "Computes minimal cut sets of E. coli metabolic networks and measures where the search spends its time."
+finding = "Measures where the search for minimal reaction knockouts spends its time in E. coli models."
 stat = "79.3%"
 stat_label = "of search nodes on the combined-growth search sit in dead subtrees, not repeated states"
 methods = ["Elementary modes by exact double description", "MMCS hitting-set enumeration with twins merged", "Census of where the search spends its nodes", "Checks against brute force, Berge, SHD and an LP oracle"]
@@ -155,7 +155,17 @@ tags = ["rating systems", "Bayesian inference", "paired comparison", "data visua
 links = [["Interactive site", "https://symonyeal.github.io/MMA-Career-Rankings/"], ["Repository", "https://github.com/symonyeal/MMA-Career-Rankings"]]
 source = "README, Rankings, Rating model, release facts and Structure (d0b365e)"
 
+
 [[project]]
+slug = "migration"
+title = "Interprovincial migration"
+finding = "Follow moves between provinces and territories from 2000/01 to 2025/26. The last year is preliminary."
+crates = []
+links = [["Interactive site", "https://symonyeal.github.io/Canada-Data-Factory/migration/"], ["Repository", "https://github.com/symonyeal/Canada-Data-Factory/tree/main/apps/migration"]]
+canada = "migration"
+
+[[project]]
+canada = "regions"
 slug = "canada-regional-profiles"
 title = "Canada Regional Profiles"
 year = "2026"
@@ -179,11 +189,12 @@ links = [["Dashboard", "https://symonyeal.github.io/Canada-Data-Factory/regions/
 source = "README, introduction, Dashboard views and definitions (6b0cb39)"
 
 [[project]]
+canada = "rent"
 slug = "renter-cost-burden"
 title = "Renter Cost Burden"
 year = "2026"
 subject = "Applied statistics"
-finding = "An atlas of renter shelter costs across Canada, from Census, Housing Survey, CMHC and CPI measures, each kept to its own population and period."
+finding = "Maps where Canadian renters spend at least 30% of their income on shelter."
 stat = "5,161"
 stat_label = "communities mapped, with provinces, territories and metropolitan areas"
 methods = ["Census, Housing Survey, CMHC and CPI series, each kept to its own population", "Maps from provinces down to communities", "Suppressed and rounded cells shown as published"]
@@ -269,3 +280,57 @@ contribution = "Independent project built on the IRONSIGHT front end: engine, co
 tags = ["text classification", "record linkage", "open-source intelligence", "Rust", "TypeScript"]
 links = [["Dashboard", "https://symonyeal.github.io/Open-Source-Watch/"], ["Repository", "https://github.com/symonyeal/Open-Source-Watch"], ["IRONSIGHT", "https://github.com/NoblerWorks-HQ/IRONSIGHT"]]
 source = "README, introduction, Coverage, linkage and Validation (91c33b2)"
+
+[[project]]
+slug = "roads"
+title = "Road routing"
+finding = "Compares shortest path algorithms on Korean road networks as traffic changes."
+crates = ["net"]
+links = [["Repository", "https://github.com/symonyeal/Optimization-Factory/tree/main/apps/roads"]]
+app = "roads"
+
+[[project]]
+slug = "hyperport"
+title = "Stock return hypergraphs"
+finding = "Tests whether grouping stocks that move together improves portfolios with a fixed limit on holdings."
+crates = ["hyper", "lp"]
+links = [["Repository", "https://github.com/symonyeal/Optimization-Factory/tree/main/apps/hyperport"]]
+app = "hyperport"
+
+[[project]]
+slug = "vqcc"
+title = "Quantum circuit compilation"
+finding = "Uses integer programming and combinatorial search for the Google Quantum AI compilation benchmarks."
+crates = ["lp"]
+links = [["Repository", "https://github.com/symonyeal/Optimization-Factory/tree/main/apps/vqcc"]]
+app = "vqcc"
+
+[[project]]
+slug = "examples"
+title = "Optimization models in Rust"
+finding = "Recreates 38 Gurobi modeling examples with open-source solvers."
+crates = ["lp", "hyper"]
+links = [["Repository", "https://github.com/symonyeal/Optimization-Factory/tree/main/apps/examples"]]
+app = "examples"
+
+[[project]]
+slug = "library"
+title = "Canadian data library"
+finding = "Download, store and replay public data from Rust, SQL or the command line."
+crates = []
+links = [["Repository", "https://github.com/symonyeal/Canada-Data-Factory/tree/main/apps/library"]]
+canada = "library"
+
+[[project]]
+slug = "football-hypergraph-analytics"
+title = "Football Hypergraph Analytics"
+finding = "Do teams that rely on a few players to create chances keep doing so in the second half of the season?"
+crates = []
+links = [["Interactive site", "https://symonyeal.github.io/Football-Hypergraph-Analytics/"], ["Repository", "https://github.com/symonyeal/Football-Hypergraph-Analytics"]]
+
+[[project]]
+slug = "cobol-to-rust"
+title = "COBOL to Rust"
+finding = "Checks the output of manually ported Rust batch programs against their COBOL counterparts."
+crates = []
+links = [["Repository", "https://github.com/symonyeal/cobol-to-rust"]]

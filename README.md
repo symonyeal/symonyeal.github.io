@@ -2,14 +2,14 @@
 
 Personal site: projects and experience. [Site](https://symonyeal.github.io/)
 
-`build.py` generates static HTML and CSS pages from three TOML content files. The published site makes no third-party requests and needs no application server.
+`build.py` generates a static page from four TOML content files. The published site makes no third-party requests and needs no application server.
 
 | Path | Contents |
 | --- | --- |
-| `content/profile.toml` | Name, introduction, contact links, timeline country colours |
-| `content/factory.toml` | The Optimization Factory root node: crates and the benchmark exhibit |
+| `content/profile.toml` | Name, introduction, contact links |
+| `content/factory.toml` | Factory introductions, Rust crates, benchmark and migration data |
 | `content/projects.toml` | One entry per project; field meanings at the top of the file |
-| `content/resume.toml` | Roles and degrees for the experience timeline (not published as a résumé) |
+| `content/resume.toml` | Employers and dates for the experience timeline (not published as a résumé) |
 | `build.py` | content → `site/index.html`; `--render` also writes `site/og.png` |
 | `site/` | The published folder; `index.html` and `og.png` are generated, commit them; `assets/tree.js` marks projects by crate |
 | `tests/` | The page matches the content; local links resolve; no phone number; no résumé published |
@@ -28,7 +28,8 @@ Open http://127.0.0.1:8765/. Opening `site/index.html` directly also works.
 ## Project entries
 
 1. Add a `[[project]]` block to `content/projects.toml`. Copy numbers only from the project's own README or site.
-2. Run `python build.py`, then the checks below.
+2. Use `app` for Optimization Factory or `canada` for Canada Data Factory. Omit both for standalone projects.
+3. Run `python build.py`, then the checks below.
 
 ## Checks
 

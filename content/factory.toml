@@ -1,15 +1,10 @@
 # The root node of the project tree: the Optimization Factory. Text is copied from the Optimization-Factory
-# README (Where things are, Algorithms) and docs at the revision in `source`.
+# README (Where things are, Algorithms) and docs/BIQMAC.md (qof-auto, f187700).
 
 title = "Optimization Factory"
 repo = "https://github.com/symonyeal/Optimization-Factory"
 algorithms = "https://github.com/symonyeal/Optimization-Factory#algorithms"
-lead = "A Rust library for exact discrete and network optimization, with an LP, MILP and QP model layer over HiGHS and SCIP. The projects under it are its applications and share its code."
-notes = [
-  "Every exact method is tested against an independent one: enumeration, a second algorithm or a HiGHS model.",
-  "Unsafe Rust appears only where the library calls HiGHS and SCIP. Lean proofs cover selected steps.",
-]
-source = "README, Where things are and Algorithms (a425de9); docs/BIQMAC.md, held-out results (2026-12-10)"
+lead = "Rust solvers for routing, scheduling and network design. I test them against published benchmarks and apply them to problems like charging a fleet of electric buses."
 
 # Crates of the workspace, in display order. Each project's `crates` field names the ones it uses.
 [[crate]]
@@ -42,17 +37,26 @@ text = "Shared digraph, label-setting search and random stream"
 
 # The benchmark exhibit under the root node. Certified = solved to proven optimality within the budget.
 [exhibit]
-title = "On held-out Max-Cut instances, the factory proves more optima in 60 s than SCIP or HiGHS"
-subtitle = "Instances solved to proven optimality, of 258 held-out Biq Mac instances; 60 s each, one core"
-note = "Published specialist Max-Cut solvers remain faster."
-source = "Optimization-Factory, docs/BIQMAC.md, held-out results (2026-12-10)."
+title = "Max-Cut problems solved to optimality"
+subtitle = "Biq Mac, one core, 60-second budget. I tested qof-auto after the original comparison. It ran up to 4.5 seconds over budget."
+source = "https://github.com/symonyeal/Optimization-Factory/blob/main/docs/BIQMAC.md"
 
 [[exhibit.group]]
 label = "Sparse graphs"
 n = 64
-values = [["Optimization Factory", 42], ["SCIP 10", 34], ["HiGHS 1.15.1", 33]]
+values = [["qof-auto", 50], ["SCIP 10", 34], ["HiGHS 1.15.1", 33]]
 
 [[exhibit.group]]
 label = "Dense graphs"
 n = 194
-values = [["Optimization Factory", 36], ["SCIP 10", 13], ["HiGHS 1.15.1", 12]]
+values = [["qof-auto", 54], ["SCIP 10", 13], ["HiGHS 1.15.1", 12]]
+
+[canada]
+title = "Canada Data Factory"
+repo = "https://github.com/symonyeal/Canada-Data-Factory"
+lead = "Three dashboards and a Rust library for Canadian public data. Compare communities, follow moves between provinces and see where renters spend the most on shelter."
+# Statistics Canada 17-10-0022-01 via apps/migration/site/flows.js, years[year][Ontario][Alberta].
+moves = [
+  10358, 13294, 12465, 12525, 18451, 23562, 29402, 27957, 24844, 16784, 17003, 22896, 26453,
+  28370, 25660, 16163, 13197, 13964, 12903, 14550, 12708, 23497, 31484, 35823, 27777, 24344
+]

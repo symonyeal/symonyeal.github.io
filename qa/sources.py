@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build
 
 NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
-GH = re.compile(r"^https://github\.com/(symonyeal/[\w.-]+)/?$")
+GH = re.compile(r"^https://github\.com/(symonyeal/[\w.-]+)(?:/tree/main/apps/[\w.-]+)?/?$")
 
 
 def numbers(h):
@@ -48,12 +48,15 @@ def cards():
         if not gh:
             continue
         try:
-            T = get(f"https://raw.githubusercontent.com/{gh}/HEAD/README.md").read().decode("utf-8", "replace")
+            path = f"apps/{p['canada']}/" if "canada" in p else ""
+            T = get(f"https://raw.githubusercontent.com/{gh}/HEAD/{path}README.md").read().decode("utf-8", "replace")
         except (urllib.error.URLError, TimeoutError) as x:
             print(f"FAIL {p['slug']}: README of {gh} not readable: {x}")
             bad += 1
             continue
-        m = missing(" ".join(p[k] for k in ("finding", "stat", "stat_label")), T)
+        m = missing(" ".join(p.get(k, "") for k in ("finding", "stat", "stat_label")), T)
+        if p.get("stat", "").isalpha() and f"{p['stat']} {p['stat_label']}" not in T:
+            m.append(p["stat"] + " " + p["stat_label"])
         print(f"{'FAIL' if m else 'ok  '} {p['slug']}: " + (f"not in {gh} README: {', '.join(m)}" if m else "card numbers found"))
         bad += bool(m)
     return bad
