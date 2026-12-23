@@ -26,12 +26,14 @@ def parse(f):
     r = Refs(); r.feed(f.read_text(encoding="utf-8")); return r
 
 
-def test_pages_are_built_from_content():
+# Pages are built from content.
+def test_page_content():
     for k, v in build.pages().items():
         assert (SITE / k).read_text(encoding="utf-8") == v, f"{k} is stale: run python build.py"
 
 
-def test_local_links_resolve():
+# Local links resolve.
+def test_local_links():
     pages = {f.name: parse(f) for f in SITE.glob("*.html")}
     for name, r in pages.items():
         for u in r.refs:
@@ -45,23 +47,27 @@ def test_local_links_resolve():
                 assert x.fragment in pages[target.name].ids, f"{name}: #{x.fragment}"
 
 
-def test_every_project_is_complete():
+# Every project is complete.
+def test_project_completeness():
     for p in build.PR:
         assert p["title"] and p["finding"]
         assert p["links"] and all(u.startswith("https://") for _, u in p["links"])
         assert any("github.com/symonyeal/" in u for _, u in p["links"])
 
 
-def test_no_private_contact_detail():
+# No private contact detail.
+def test_contact_privacy():
     for f in SITE.glob("*.html"):
         assert not PHONE.search(re.sub(r"<[^>]+>", " ", f.read_text(encoding="utf-8"))), f
 
 
-def test_no_resume_published():
+# No resume published.
+def test_resume_unpublished():
     assert not list(SITE.glob("*.pdf")) and not (SITE / "resume.html").exists()
 
 
-def test_stale_card_number_is_listed():
+# Stale card number is listed.
+def test_stale_card_number():
     from qa import sources
     assert sources.missing("81,616 fights; 99.4% of 1,837", "81,643 fights; 99.3% of 1,840") == ["1837", "81616", "99.4"]
     assert sources.missing("2026: 30 of 40 baskets, 2 µs", "30 of 40 baskets; median 2 µs") == []
