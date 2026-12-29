@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certified 3D spin-glass ground states</title>
+<style>
+:root { --font: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --bg:#f6f7f9; --surface:#fff; --text:#1f2328; --text-2:#57606a; --rule:#d0d7de; --accent:#1f6feb;
+  --ok:#1a7f37; --bad:#cf222e; --d-1:#1f6feb; --d-2:#57606a; --d-3:#a0a7b0; --d-4:#9a6700; --d-grid:#e6e9ed;
+  color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0d1117; --surface:#161b22; --text:#e6edf3; --text-2:#8b949e;
+  --rule:#30363d; --accent:#4493f8; --ok:#3fb950; --bad:#f85149; --d-1:#4493f8; --d-2:#8b949e; --d-3:#5c636b;
+  --d-4:#d29922; --d-grid:#21262d; } }
+* { box-sizing: border-box; }
+body { margin:0; overflow-wrap:anywhere; background:var(--bg); color:var(--text); font:1rem/1.55 var(--font); }
+main { max-width:1000px; margin:auto; padding:32px clamp(16px,4vw,48px) 96px; }
+h1 { font-size:clamp(1.8rem,1.5rem + 1.5vw,2.6rem); line-height:1.1; margin:0 0 16px; }
+h2 { font-size:1.35rem; line-height:1.2; margin:0 0 4px; }
+p { max-width:70ch; } .note { color:var(--text-2); font-size:.9rem; margin-top:4px; }
+.lead { font-size:1.15rem; }
+section { margin-top:48px; padding-top:24px; border-top:1px solid var(--rule); }
+nav a { margin-right:14px; font-size:.9rem; }
+a { color:var(--accent); }
+.fig { width:100%; min-width:600px; max-width:680px; height:auto; display:block; }
+.fig .grid { stroke:var(--d-grid); } .fig .tick { fill:var(--text-2); font-size:11px; }
+.fig .lab { fill:var(--text); font-size:12px; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:.88rem; }
+th, td { text-align:left; padding:4px 12px 4px 0; border-bottom:1px solid var(--rule); white-space:nowrap; }
+th { color:var(--text-2); font-weight:600; }
+.ok { color:var(--ok); } .bad { color:var(--bad); }
+code, pre { font-family:var(--mono); font-size:.85rem; }
+pre { background:var(--surface); padding:12px; border:1px solid var(--rule); overflow-x:auto; }
+input { font:inherit; padding:4px 8px; margin:8px 0; border:1px solid var(--rule); background:var(--surface); color:var(--text); }
+</style></head>
+<body><main>
+<details open><summary>Optimization Factory · Applications</summary><ul>
+<li><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/metabolic">Metabolic interventions</a> · Elementary modes and minimal reaction cut sets</li>
+<li><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/power">Electricity pricing</a> · Unit commitment, prices and settlements</li>
+<li><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/portfolio">Portfolio selection</a> · Cardinality constraints and wealth creation</li>
+<li><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/fleet">Electric fleets</a> · Vehicle routing and charging</li>
+<li><a href="roads/index.html">Road networks</a> · Shortest paths with traffic updates</li>
+<li><a href="panels/index.html">Supplier panels</a> · Minimum panels and certified alternatives under supplier failure</li>
+<li><a href="https://github.com/symonyeal/Optimization-Factory/tree/main/apps/examples">Modeling examples</a> · 38 models with reference objective intervals</li>
+</ul></details>
+<h1>Certified 3D spin-glass ground states</h1>
+<p class="lead">On 0 held-out 3D spin glasses (L = 4, 6, 8; 300 s per instance, one core), .</p>
+<nav><a href="#counts">Counts</a><a href="#allcore">All cores</a><a href="#time">Time</a><a href="#gaps">Gaps</a><a href="#finding">Finding vs proving</a>
+<a href="#ablation">Ablations</a><a href="#slot">Quantum slot</a><a href="#instances">Instances</a><a href="#provenance">Provenance</a></nav>
+<section id="counts"><h2>Certified ground states by cell</h2><p class="note">Held-out seeds 2–10, nine per cell. A certificate is lower = upper on the integer cut value. Budget 300 s wall clock, one thread (BiqBin: three MPI processes).</p><div class="scroll"><table class="data counts"><thead><tr><th>Cell</th></tr></thead><tbody><tr><td>gaussian L=4 (n=0)</td></tr><tr><td>gaussian L=6 (n=0)</td></tr><tr><td>gaussian L=8 (n=0)</td></tr><tr><td>bimodal L=4 (n=0)</td></tr><tr><td>bimodal L=6 (n=0)</td></tr><tr><td>bimodal L=8 (n=0)</td></tr></tbody></table></div></section><section id="allcore"><h2>Amendment: the same comparison with every core</h2><p class="note">Each solver uses all cores of the runner (docs/SPINGLASS.md, amendment of 2026-12-08). Same instances and budget.</p><p>Not run.</p></section><section id="time"><h2>Time to certificate, Gaussian L = 6 and 8</h2><p class="note">Cumulative count of instances certified by time t; n = 0. </p><div class="scroll"><svg viewBox="0 0 640 260" role="img" class="fig"><line x1="44.0" x2="44.0" y1="12" y2="224" class="grid"/><text x="44.0" y="240" class="tick" text-anchor="middle">0.01</text><line x1="150.3" x2="150.3" y1="12" y2="224" class="grid"/><text x="150.3" y="240" class="tick" text-anchor="middle">0.1</text><line x1="256.6" x2="256.6" y1="12" y2="224" class="grid"/><text x="256.6" y="240" class="tick" text-anchor="middle">1</text><line x1="363.0" x2="363.0" y1="12" y2="224" class="grid"/><text x="363.0" y="240" class="tick" text-anchor="middle">10</text><line x1="469.3" x2="469.3" y1="12" y2="224" class="grid"/><text x="469.3" y="240" class="tick" text-anchor="middle">100</text><line x1="44" x2="520" y1="224.0" y2="224.0" class="grid"/><text x="38" y="228.0" class="tick" text-anchor="end">0</text><line x1="44" x2="520" y1="12.0" y2="12.0" class="grid"/><text x="38" y="16.0" class="tick" text-anchor="end">1</text><text x="282.0" y="256" class="tick" text-anchor="middle">seconds to certificate (log scale)</text></svg></div></section><section id="gaps"><h2>Where no certificate came, the gap left</h2><p class="note">Median relative gap (upper − lower)/lower over L ≥ 6 instances each solver left open.</p><div class="scroll"><svg viewBox="0 0 640 8" role="img" class="fig"></svg></div></section><section id="finding"><h2>Finding the optimum is fast; proving it is the work</h2><p class="note">Heuristics stop at the certified value. Gaussian L ≥ 6 held-out instances.</p><div class="scroll"><table class="data"><thead><tr><th>Method</th><th>Reached the certified optimum</th><th>Median seconds</th></tr></thead><tbody><tr><td>Factory B&C (certificate)</td><td>0/0</td><td>—</td></tr></tbody></table></div></section><section id="ablation"><h2>Ablations on the development set</h2><p class="note">Six seeds per cell (1, 1001–1005), 60 s budget, run before the held-out set and used to freeze the configuration.</p><div class="scroll"><table class="data"><thead><tr><th>Configuration</th><th>Certified</th><th>Median s</th><th>Nodes (sum)</th><th>Heuristic s (sum)</th></tr></thead><tbody><tr><td>Factory B&C</td><td>27/30</td><td>0.69</td><td>2059</td><td>14.0</td></tr><tr><td>Tree rounding</td><td>26/30</td><td>0.56</td><td>2124</td><td>0.3</td></tr><tr><td>No heuristic</td><td>27/30</td><td>0.70</td><td>2499</td><td>0.0</td></tr><tr><td>SA start</td><td>27/30</td><td>0.74</td><td>2095</td><td>12.5</td></tr></tbody></table></div></section><section id="slot"><h2>The quantum slot: depth-1 QAOA on the shrunk subproblems</h2><p class="note">Each cutting-plane round shrinks the graph to 16 classes (Wagner 2024, §4.2) and solves the resulting 15-variable QUBO exactly. Here that exact solve is replaced by depth-1 QAOA (noiseless statevector, angles on a 16×8 grid minimising ⟨E⟩) and by uniform sampling. Probabilities are exact, not sampled.</p><div class="scroll"><table class="data"><thead><tr><th>Subproblem solver</th><th>P(optimum found), all 517 subproblems</th><th>Same, the 88 that improved the incumbent</th></tr></thead><tbody><tr><td>Depth-1 QAOA, 64 shots</td><td>0.0065</td><td>0.0063</td></tr><tr><td>Uniform, 64 shots</td><td>0.0020</td><td>0.0020</td></tr><tr><td>Depth-1 QAOA, 1024 shots</td><td>0.0805</td><td>0.0765</td></tr><tr><td>Uniform, 1024 shots</td><td>0.0308</td><td>0.0308</td></tr><tr><td>Exact classical solve (any shot count)</td><td>1.0000</td><td>1.0000</td></tr></tbody></table></div></section><section id="instances"><h2>Every held-out instance</h2><p class="note">Seconds to certificate, or the gap left at the budget. Heuristic columns: seconds to the best cut found, with its shortfall if any.</p><div class="scroll"><table class="data inst"><thead><tr><th>Instance</th><th>Best cut</th><th>Status</th></tr></thead><tbody></tbody></table></div></section><section id="provenance"><h2>Provenance and commands</h2><p class="note"></p><div class="scroll"><table class="data"><thead><tr><th>Solver</th><th>Version</th></tr></thead><tbody></tbody></table></div><p>Data: QQA4CO <code>ea3d</code> at Hugging Face revision <code>88c7301a90eb</code>, 37 files checked by SHA-256 (<a href="https://huggingface.co/datasets/Yuma-Ichikawa/qqa4co-bench/resolve/88c7301a90eb428e9e992b1b35e616dd9946686a/ea3d/">source</a>); seeds 6–10 from a reimplementation of the <a href="https://github.com/Yuma-Ichikawa/QQA4CO/blob/7fb7df2e9ccf7e51a94bfb6a088646ec91cdad12/scripts/generate_ea3d_instances.py">upstream generator</a> that reproduces seeds 1–5 exactly.</p><p>Hosts: .</p><pre>python spinglass.py fetch data
+python spinglass.py run data SOLVER heldout --seconds 300 --engine ENGINE
+python spinglass.py check data
+python -m archive.quantum.slot ENGINE data results/slot.jsonl
+python site.py</pre></section>
+<script>
+// Filter the per-instance table by a substring of the instance name.
+const t = document.querySelector("table.inst");
+if (t) {
+  const box = Object.assign(document.createElement("input"), { placeholder: "Filter instances, e.g. bimodal-L8", type: "search" });
+  box.setAttribute("aria-label", "Filter instances");
+  t.parentElement.before(box);
+  box.addEventListener("input", () => {
+    for (const tr of t.tBodies[0].rows) tr.hidden = !tr.cells[0].textContent.includes(box.value.trim());
+  });
+}
+</script>
+</main></body></html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimization Factory</title><style>
+:root { --bg:#131313; --ink:#141414; --paper:#f4f1ea; --dim:#b9b4aa;
+  --display:"Barlow Condensed","Bahnschrift","Roboto Condensed","Arial Narrow",sans-serif;
+  --body:"Barlow","Segoe UI",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--paper); font:15px/1.5 var(--body); }
+a { color:inherit; }
+.wrap { max-width:1160px; margin:auto; padding:0 clamp(16px,4vw,40px); }
+nav.top { display:flex; gap:22px; align-items:center; padding:18px 0; font-size:.88rem; flex-wrap:wrap; }
+nav.top b { margin-right:auto; font-family:var(--display); font-stretch:condensed; font-size:1.1rem; }
+nav.top a { text-decoration:none; } nav.top a:hover { text-decoration:underline; }
+h1, h2, h3, .big { font-family:var(--display); font-stretch:condensed; font-weight:700; line-height:1.02; margin:0; }
+h1 { font-size:clamp(2.8rem,2rem + 4vw,5.2rem); }
+h2 { font-size:clamp(1.8rem,1.4rem + 1.5vw,2.6rem); margin-bottom:10px; }
+h3 { font-size:1.45rem; }
+.hero { display:grid; grid-template-columns:1fr 1.05fr; gap:48px; padding:56px 0 40px; align-items:center; }
+.hero p { margin:0 0 14px; color:#e9e5dc; font-size:1.02rem; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px; margin:14px 0 28px; }
+.tile { color:var(--ink); text-decoration:none; padding:12px; min-height:178px; display:flex; flex-direction:column; }
+.tile svg { width:58px; height:58px; margin-bottom:auto; }
+.tile h3 { font-size:1.12rem; margin:10px 0 4px; }
+.tile .n { font-family:var(--display); font-stretch:condensed; font-weight:700; font-size:1.65rem; line-height:1; }
+.tile small { display:block; font-size:.74rem; line-height:1.25; }
+.ico { fill:none; stroke:var(--ink); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+.ico .fill { fill:var(--ink); }
+.label { font-family:var(--display); font-stretch:condensed; font-size:1.35rem; font-weight:700; margin:28px 0 2px; }
+.sub { color:var(--dim); margin:0 0 6px; font-size:.92rem; }
+section.band { color:var(--ink); padding:54px 0; }
+.band .wrap { display:grid; grid-template-columns:1.15fr .85fr 1.2fr; gap:36px; }
+.band p { margin:0 0 10px; } .band .q { font-weight:600; }
+.big { font-size:clamp(3rem,2.4rem + 3vw,4.8rem); }
+.unit { font-weight:600; max-width:30ch; }
+.facts { margin:0; padding:0; list-style:none; font-size:.9rem; }
+.facts li { padding:6px 0; border-top:1px solid rgba(0,0,0,.18); }
+.limit { font-size:.86rem; margin-top:12px; }
+.more { display:inline-block; margin-top:14px; font-weight:600; }
+.dark { background:var(--bg); padding:56px 0; }
+.steps { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:22px 0 30px; counter-reset:s; }
+.step { border:1px solid #3a3a3a; padding:14px; }
+.step:before { counter-increment:s; content:counter(s); font-family:var(--display); font-size:2rem; font-weight:700;
+  color:#ffd23f; display:block; line-height:1; margin-bottom:6px; }
+.step b { display:block; font-size:1.05rem; margin-bottom:4px; }
+table { border-collapse:collapse; width:100%; font-size:.86rem; font-variant-numeric:tabular-nums; }
+th, td { text-align:left; vertical-align:top; padding:7px 10px 7px 0; border-bottom:1px solid #333; }
+th { color:var(--dim); font-weight:600; }
+.scroll { overflow-x:auto; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:28px; }
+.kpi { display:flex; gap:30px; flex-wrap:wrap; margin:18px 0; }
+.kpi div { min-width:130px; } .kpi .n { font-family:var(--display); font-stretch:condensed; font-weight:700;
+  font-size:2.6rem; line-height:1; color:#ffd23f; } .kpi small { display:block; color:var(--dim); }
+.fig { width:100%; height:auto; } .fig .grid { stroke:#333; } .fig .axis { stroke:#888; }
+.fig .tick, .fig .val { fill:var(--dim); font-size:11px; } .fig .lab { fill:var(--paper); font-size:12px; }
+.fig .up { fill:#ffd23f; } .fig .down { fill:#ff8c69; }
+code { font-family:var(--mono); font-size:.85em; }
+footer { padding:40px 0 70px; color:var(--dim); font-size:.86rem; }
+@media (max-width:860px) { .hero, .band .wrap, .cols { grid-template-columns:1fr; gap:18px; }
+  .steps { grid-template-columns:1fr 1fr; } }
+</style></head><body>
+<header class="wrap"><nav class="top"><b>Optimization Factory</b><a href="#allocator">Allocator</a>
+<a href="#benchmarks">Benchmarks</a><a href="#applications">Applications</a><a href="#checks">How results are checked</a>
+<a href="#limits">Limits</a><a href="https://github.com/symonyeal/Optimization-Factory">GitHub</a></nav>
+<div class="hero"><h1>Which structure does this model have?</h1><div>
+<p>Optimization Factory is a Rust library of exact optimization algorithms (Max-Cut branch-and-cut, network flows,
+contraction hierarchies, hitting-set enumeration), a model layer over HiGHS and SCIP, and a MIP portfolio that races
+solvers in separate processes.</p>
+<p>Before a race, the portfolio proves which structure the model has: an integral relaxation, independent or
+identical blocks, a Benders split, convexity. A method built for that structure starts first, beside the general
+solvers.</p>
+<p>Every answer is replayed on the original model, so a structure can change how long a solve takes but not what it
+reports. Every number on this page is computed from raw results or quoted from a file in the repository, and the
+page build stops when a file no longer says it.</p></div></div>
+<p class="label">Benchmarks with certificates</p><p class="sub">Exact solvers against SCIP, HiGHS and others on public
+libraries, graded by an independent checker.</p>
+<div class="tiles"><a class="tile" href="#biqmac" style="background:#ff8c69">
+<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="14" cy="16" r="5"/><circle cx="50" cy="14" r="5"/><circle cx="16" cy="48" r="5"/><circle cx="48" cy="50" r="5"/><circle cx="32" cy="32" r="5"/><path d="M19 17h26M16 21v22M50 19v26M21 48h22M18 19l10 9M36 36l9 10"/><path d="M6 40L58 22" stroke-dasharray="4 4"/></svg>
+<h3>Biq Mac exact Max-Cut and QUBO</h3><span class="n">42</span><small>certified, sparse held-out</small></a><a class="tile" href="#ising" style="background:#ffb3d9">
+<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 8h48v48H8zM24 8v48M40 8v48M8 24h48M8 40h48"/><path d="M16 20v-8m-3 3l3-3 3 3M32 12v8m-3-3l3 3 3-3M48 20v-8m-3 3l3-3 3 3M16 28v8m-3-3l3 3 3-3M32 36v-8m-3 3l3-3 3 3M48 28v8m-3-3l3 3 3-3M16 52v-8m-3 3l3-3 3 3M32 44v8m-3-3l3 3 3-3M48 52v-8m-3 3l3-3 3 3"/></svg>
+<h3>Large sparse spin glasses</h3><span class="n">20</span><small>2D spin glasses certified</small></a><a class="tile" href="#frontierco" style="background:#c9e86b">
+<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="12" cy="14" r="5" class="fill"/><circle cx="52" cy="14" r="5"/><circle cx="32" cy="30" r="5"/><circle cx="12" cy="50" r="5"/><circle cx="52" cy="50" r="5" class="fill"/><circle cx="32" cy="54" r="4" class="fill"/><path d="M17 14h30M15 18l13 9M48 17l-12 9M28 34l-12 12M36 34l12 12M12 19v26M52 19v26"/></svg>
+<h3>Independent set on FrontierCO graphs</h3><span class="n">3</span><small>graphs certified in 5 s</small></a><a class="tile" href="#examples" style="background:#5fd9b4">
+<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6h28l10 10v42H14z"/><path d="M42 6v10h10M22 26h22M22 34h22M22 42h14"/><path d="M38 46l4 4 8-9"/></svg>
+<h3>Gurobi modeling examples</h3><span class="n">38</span><small>Gurobi cases in the gate</small></a></div>
+<p class="label">Applications</p><p class="sub">Each answers one question with the shared crates.</p>
+<div class="tiles"><a class="tile" href="#fleet" style="background:#ffd23f">
+<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18h30v22H6zM36 26h12l8 8v6H36z"/><circle cx="16" cy="44" r="5"/><circle cx="46" cy="44" r="5"/><path d="M20 22l-5 8h7l-5 8"/><path d="M50 18v-8m-4 0h8"/></svg>
+<h3>Electric fleets</h3><span class="n">840.15</span><small>proved optimum, E-n33-k4</small></a><a class="tile" href="#power" style="background:#7fd1ff">
+<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4L18 60M32 4l14 56M24 36h16M21 48h22M27 18h10M10 18h44M14 18l-6 8M50 18l6 8"/><path d="M8 26v6M56 26v6"/></svg>
+<h3>Electricity clearing and pricing</h3><span class="n">$365</span><small>uplift under hull prices</small></a><a class="tile" href="#supply" style="background:#c3b1ff">
+<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="22" width="20" height="30" rx="3"/><path d="M14 22v-5h8v5M13 34h10M18 29v10"/><circle cx="46" cy="18" r="8"/><path d="M46 4v4M46 28v4M32 18h4M56 18h4M36 8l3 3M53 25l3 3"/><path d="M32 44h24M50 38l6 6-6 6" stroke-dasharray="3 3"/></svg>
+<h3>Supply chain cuts</h3><span class="n">Five</span><small>single points of failure</small></a><a class="tile" href="#panels" style="background:#ffa94d">
+<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="8" width="14" height="14"/><rect x="25" y="8" width="14" height="14"/><rect x="44" y="8" width="14" height="14"/><rect x="6" y="28" width="14" height="14"/><rect x="25" y="28" width="14" height="14"/><path d="M44 28l14 14M58 28L44 42"/><path d="M10 52l6 6 12-12"/></svg>
+<h3>Resilient supplier panels</h3><span class="n">30 of 40</span><small>baskets without a safe panel</small></a><a class="tile" href="#metabolic" style="background:#9ee09e">
+<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 10l12-6 12 6v14l-12 6-12-6zM32 30v10M20 24L8 32v14l12 6 12-6M44 24l12 8v14l-12 6-12-6"/><path d="M50 6l10 10M60 6L50 16"/></svg>
+<h3>Minimal metabolic interventions</h3><span class="n">79.3%</span><small>of nodes in dead subtrees</small></a><a class="tile" href="#roads" style="background:#f7c8a0">
+<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 20h52M6 44h52M20 6v52M44 6v52"/><path d="M20 58V44h24V20h14" stroke-width="5"/><circle cx="20" cy="58" r="3" class="fill"/><circle cx="58" cy="20" r="3" class="fill"/></svg>
+<h3>Exact routing</h3><span class="n">1.5–12.5</span><small>core-hours per 10⁹ requests</small></a><a class="tile" href="#hyperport" style="background:#a0e7e5">
+<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 12v40M10 22h4v20h-4zM26 8v34M24 14h4v18h-4zM40 18v38M38 26h4v22h-4zM54 6v30M52 10h4v16h-4z"/><path d="M4 58h56"/></svg>
+<h3>Return hypergraphs</h3><span class="n">0.71%</span><small>higher mean, CVaR</small></a><a class="tile" href="#vqcc" style="background:#e0b0ff">
+<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 14h56M4 32h56M4 50h56"/><circle cx="24" cy="14" r="3" class="fill"/><circle cx="24" cy="32" r="3" class="fill"/><circle cx="24" cy="50" r="6"/><path d="M24 14v42M18 50h12"/><rect x="38" y="8" width="12" height="12"/></svg>
+<h3>Verifiable quantum circuit compilation</h3><span class="n">42</span><small>Toffolis per GF(2¹²) product</small></a><a class="tile" href="#dualization" style="background:#ffe08a">
+<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6L6 54h52z"/><circle cx="32" cy="38" r="16"/><path d="M32 6v48M6 54l39-31M58 54L19 23"/></svg>
+<h3>Hypergraph dualization</h3><span class="n">3/7</span><small>frequency bound, Lean</small></a><a class="tile" href="#portfolio" style="background:#d0d4ff">
+<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="30" cy="34" r="22"/><path d="M30 34V12M30 34l19 11M30 34L10 44"/><path d="M48 6l10 10M58 6L48 16"/></svg>
+<h3>Sparse portfolio optimization</h3><span class="n">4 × 10⁻¹⁷</span><small>CVaR agreement, solver vs recomputation</small></a></div></header>
+
+<section class="dark" id="allocator"><div class="wrap">
+<h2>How the allocator chooses a method</h2>
+<p class="sub">The idea comes from <a href="https://mit-lu-lab.github.io/agentic-solver/">Agentic Solver</a>, whose solvers each rest on one property a
+general solver does not use. Here each property is proved on the data, in about linear time, before it is used.</p>
+<div class="steps"><div class="step"><b>Read</b>The MPS or <code>.nl</code> model as written: no presolve, no reformulation.</div><div class="step"><b>Prove</b>Exact tests on the stored data, each with a witness: row signs of a network, the order of an interval matrix, the blocks and their twins, the Benders parts, a positive-pivot elimination.</div><div class="step"><b>Allot</b>Each proved property puts its kernel first. The default schedule fills the other cores, so at least one general arm runs on two cores or more.</div><div class="step"><b>Race and replay</b>Every point is replayed on the original rows and every bound comes from a certificate. A property changes the solve time, never the answer.</div></div>
+<div class="scroll"><table><thead><tr><th>Property</th><th>Exact test</th><th>Method started first</th><th>Source</th>
+</tr></thead><tbody><tr><td>Integral relaxation: network</td><td>±1 entries, two per column, row signs by union–find with parity</td><td>network simplex in integers</td><td>Heller and Tompkins 1956</td></tr><tr><td>Integral relaxation: unit rows or columns</td><td>consecutive or laminar unit rows, or columns (shift cover)</td><td>one LP (HiGHS simplex)</td><td>Hoffman and Kruskal 1956</td></tr><tr><td>Integral relaxation: balanced</td><td>set rows with side 1 forming a β-acyclic hypergraph</td><td>one LP</td><td>Anstee and Farber 1984; Fulkerson, Hoffman and Oppenheim 1974</td></tr><tr><td>Blocks and twins</td><td>components of the constraint hypergraph; blocks equal coefficient by coefficient</td><td>blocks in parallel, each twin class once</td><td>Ostrowski et al. 2011</td></tr><tr><td>Linking rows</td><td>fewest long rows whose removal splits the model</td><td>Dantzig–Wolfe (GCG)</td><td>Geoffrion 1974</td></tr><tr><td>Benders parts</td><td>two or more components of continuous columns once integers are fixed</td><td>Benders</td><td>Benders 1962</td></tr><tr><td>Feasibility</td><td>binary columns, no objective</td><td>Glucose SAT</td><td></td></tr><tr><td>Convexity</td><td>Gershgorin or interval elimination with positive pivots; a negative minor refutes</td><td>HiGHS QP or SHOT</td><td>Kronqvist et al. 2016</td></tr></tbody></table></div>
+<div class="kpi"><div><span class="n">0</span><small>disagreeing proofs in 130 paired runs</small></div>
+<div><span class="n">1.09×</span><small>shifted geometric mean, 14 examples</small></div>
+<div><span class="n">8.8×</span><small>largest, transport-300</small></div>
+<div><span class="n">0.09 s</span><small>slowest detection</small></div></div>
+<div class="cols"><div><h3>Allocator on against off</h3>
+<p class="sub">Median of three runs each, 4 cores, 60 s (20 models; MIPLIB one run, 120 s).
+Right of 1× the allocator was faster.</p><svg class="fig" viewBox="0 0 560 514" role="img" aria-label="Allocator speedup per instance"><line x1="170.0" y1="4" x2="170.0" y2="492" class="grid"/><text x="170.0" y="508" class="tick" text-anchor="middle">½×</text><line x1="238.0" y1="4" x2="238.0" y2="492" class="axis"/><text x="238.0" y="508" class="tick" text-anchor="middle">1×</text><line x1="306.0" y1="4" x2="306.0" y2="492" class="grid"/><text x="306.0" y="508" class="tick" text-anchor="middle">2×</text><line x1="374.0" y1="4" x2="374.0" y2="492" class="grid"/><text x="374.0" y="508" class="tick" text-anchor="middle">4×</text><line x1="442.0" y1="4" x2="442.0" y2="492" class="grid"/><text x="442.0" y="508" class="tick" text-anchor="middle">8×</text><line x1="510.0" y1="4" x2="510.0" y2="492" class="grid"/><text x="510.0" y="508" class="tick" text-anchor="middle">16×</text><text x="162" y="20" class="lab" text-anchor="end">customer_assignment</text><rect x="194.6" y="8" width="43.4" height="15" class="down"/><text x="188.6" y="20" class="val" text-anchor="end">0.64×</text><text x="162" y="42" class="lab" text-anchor="end">shifts-500</text><rect x="223.9" y="30" width="14.1" height="15" class="down"/><text x="217.9" y="42" class="val" text-anchor="end">0.87×</text><text x="162" y="64" class="lab" text-anchor="end">electrical_power_1</text><rect x="230.4" y="52" width="7.6" height="15" class="down"/><text x="224.4" y="64" class="val" text-anchor="end">0.93×</text><text x="162" y="86" class="lab" text-anchor="end">fantasy_basketball</text><rect x="236.0" y="74" width="2.0" height="15" class="down"/><text x="230.0" y="86" class="val" text-anchor="end">0.98×</text><text x="162" y="108" class="lab" text-anchor="end">drone_network</text><rect x="236.6" y="96" width="1.4" height="15" class="down"/><text x="230.6" y="108" class="val" text-anchor="end">0.99×</text><text x="162" y="130" class="lab" text-anchor="end">mixed-8</text><rect x="238.0" y="118" width="1.0" height="15" class="up"/><text x="244.0" y="130" class="val" text-anchor="start">1.00×</text><text x="162" y="152" class="lab" text-anchor="end">academictimetablesmall</text><rect x="238.0" y="140" width="1.0" height="15" class="up"/><text x="244.0" y="152" class="val" text-anchor="start">1.00×</text><text x="162" y="174" class="lab" text-anchor="end">burrito_day3</text><rect x="238.0" y="162" width="1.0" height="15" class="up"/><text x="244.5" y="174" class="val" text-anchor="start">1.01×</text><text x="162" y="196" class="lab" text-anchor="end">mining</text><rect x="238.0" y="184" width="7.8" height="15" class="up"/><text x="251.8" y="196" class="val" text-anchor="start">1.08×</text><text x="162" y="218" class="lab" text-anchor="end">aviation_planning</text><rect x="238.0" y="206" width="8.5" height="15" class="up"/><text x="252.5" y="218" class="val" text-anchor="start">1.09×</text><text x="162" y="240" class="lab" text-anchor="end">binkar10_1</text><rect x="238.0" y="228" width="12.0" height="15" class="up"/><text x="256.0" y="240" class="val" text-anchor="start">1.13×</text><text x="162" y="262" class="lab" text-anchor="end">burrito_day1</text><rect x="238.0" y="250" width="14.6" height="15" class="up"/><text x="258.6" y="262" class="val" text-anchor="start">1.16×</text><text x="162" y="284" class="lab" text-anchor="end">burrito_day4</text><rect x="238.0" y="272" width="19.7" height="15" class="up"/><text x="263.7" y="284" class="val" text-anchor="start">1.22×</text><text x="162" y="306" class="lab" text-anchor="end">shifts-2000</text><rect x="238.0" y="294" width="19.9" height="15" class="up"/><text x="263.9" y="306" class="val" text-anchor="start">1.23×</text><text x="162" y="328" class="lab" text-anchor="end">burrito_day2</text><rect x="238.0" y="316" width="23.5" height="15" class="up"/><text x="267.5" y="328" class="val" text-anchor="start">1.27×</text><text x="162" y="350" class="lab" text-anchor="end">market_sharing</text><rect x="238.0" y="338" width="27.5" height="15" class="up"/><text x="271.5" y="350" class="val" text-anchor="start">1.32×</text><text x="162" y="372" class="lab" text-anchor="end">cutting_stock</text><rect x="238.0" y="360" width="30.0" height="15" class="up"/><text x="274.0" y="372" class="val" text-anchor="start">1.36×</text><text x="162" y="394" class="lab" text-anchor="end">facility_location</text><rect x="238.0" y="382" width="30.1" height="15" class="up"/><text x="274.1" y="394" class="val" text-anchor="start">1.36×</text><text x="162" y="416" class="lab" text-anchor="end">transport-100</text><rect x="238.0" y="404" width="35.0" height="15" class="up"/><text x="279.0" y="416" class="val" text-anchor="start">1.43×</text><text x="162" y="438" class="lab" text-anchor="end">twins-8</text><rect x="238.0" y="426" width="40.6" height="15" class="up"/><text x="284.6" y="438" class="val" text-anchor="start">1.51×</text><text x="162" y="460" class="lab" text-anchor="end">yield_management</text><rect x="238.0" y="448" width="129.3" height="15" class="up"/><text x="373.3" y="460" class="val" text-anchor="start">3.74×</text><text x="162" y="482" class="lab" text-anchor="end">transport-300</text><rect x="238.0" y="470" width="213.4" height="15" class="up"/><text x="457.4" y="482" class="val" text-anchor="start">8.81×</text></svg></div>
+<div><h3>How often each property holds</h3>
+<div class="scroll"><table><thead><tr><th>Set</th><th>Models</th><th>Integral</th><th>Blocks</th><th>Twins</th>
+<th>Benders</th><th>Kernel plan</th><th>Slowest test</th></tr></thead><tbody><tr><td>Modelling examples</td><td>53</td><td>1</td><td>3</td><td>2</td><td>6</td><td>14</td><td>0.005 s</td></tr><tr><td>MIPLIB 2017, local</td><td>13</td><td>0</td><td>0</td><td>0</td><td>1</td><td>2</td><td>0.086 s</td></tr><tr><td>Generated</td><td>6</td><td>4</td><td>2</td><td>1</td><td>0</td><td>6</td><td>0.094 s</td></tr></tbody></table></div>
+<p class="sub">Integral relaxations and twins are rare on MIPLIB, as expected of a library chosen to be hard for
+general solvers. The generated models hold a property by construction.</p>
+<h3 style="margin-top:22px">Where is it not faster?</h3><p>customer_assignment (0.32 s off, 0.50 s on), shifts-500 (0.56 s off, 0.64 s on), electrical_power_1 (0.45 s off, 0.49 s on), fantasy_basketball (0.48 s off, 0.49 s on), drone_network (4.80 s off, 4.86 s on). A kernel takes a core from the default
+schedule, so a model that the general solvers finish in a second gains nothing and can lose a little.</p>
+<p><a href="https://github.com/symonyeal/Optimization-Factory/blob/main/docs/MIP.md#structure-and-allocation">Tests, safety rule and all measurements</a></p>
+</div></div></div></section>
+
+<div id="benchmarks"><section class="band" id="biqmac" style="background:#ff8c69"><div class="wrap">
+<div><h2>Biq Mac exact Max-Cut and QUBO</h2><p class="q">How does the factory&#x27;s branch-and-cut compare with the open-source exact solvers a practitioner would use, on the standard library of medium-size Max-Cut and 0-1 QUBO instances?</p><p>Native Max-Cut branch-and-cut with a cycle relaxation and safe bounds from exact integer LP duals.</p>
+<a class="more" href="https://github.com/symonyeal/Optimization-Factory/blob/main/docs/BIQMAC.md">How it works and all results</a></div>
+<div><div class="big">42</div><p class="unit">sparse held-out instances certified by the factory in 60 s (SCIP: 34)</p></div>
+<div><ul class="facts"><li>The held-out run covers 258 instances with a frozen configuration, 60 s, one thread per solver, run once.</li><li>On dense held-out instances the factory certified 36, against 13 and 12 for the other solvers.</li><li>The checker passed on all 1,029 runs, development and held-out.</li></ul><p class="limit"><b>Where it stops.</b> No solver certified any of the open instances in the held-out set.</p></div></div></section><section class="band" id="ising" style="background:#ffb3d9"><div class="wrap">
+<div><h2>Large sparse spin glasses</h2><p class="q">How far does the factory&#x27;s exact branch-and-cut get on spin glasses 3 to 25 times larger than the Biq Mac tori, against SCIP and HiGHS on the same integer instances and the same budget?</p><p>Max-Cut branch-and-cut with sparse reductions and a cycle LP, with bounds from exact integer dual arithmetic.</p>
+<a class="more" href="https://github.com/symonyeal/Optimization-Factory/blob/main/docs/ISING.md">How it works and all results</a></div>
+<div><div class="big">20</div><p class="unit">of 20 2D spin-glass instances certified; SCIP and HiGHS certified none</p></div>
+<div><ul class="facts"><li>The factory&#x27;s state was the best found on all 86 instances, with no ties.</li><li>The run covers 86 instances, three solvers, 300 s each, one thread each, run once.</li><li>The checker passed on all 258 runs.</li></ul><p class="limit"><b>Where it stops.</b> Outside 2D and two 3d-drl10 instances, no solver certified, so these results compare solvers with each other, not with ground energies.</p></div></div></section><section class="band" id="frontierco" style="background:#c9e86b"><div class="wrap">
+<div><h2>Independent set on FrontierCO graphs</h2><p class="q">Does a specialized deterministic bit-parallel branch-and-bound solver certify more optima within five seconds than HiGHS and SCIP on four fixed FrontierCO MIS instances?</p><p>Bit-parallel branch-and-bound for maximum clique in the complement graph, with a greedy coloring bound.</p>
+<a class="more" href="https://github.com/symonyeal/Optimization-Factory/blob/main/docs/FRONTIERCO.md">How it works and all results</a></div>
+<div><div class="big">3</div><p class="unit">of 4 conflict graphs certified optimal within five seconds (SciPy/HiGHS 1, SCIP 2), before the post hoc fallback</p></div>
+<div><ul class="facts"><li>A post hoc fallback (Rust, then SCIP) certified all four graphs in two runs.</li><li>Each MIP solver receives a five-second internal solve budget with one thread.</li></ul><p class="limit"><b>Where it stops.</b> Specialist and quantum performance are unmeasured.</p></div></div></section><section class="band" id="examples" style="background:#5fd9b4"><div class="wrap">
+<div><h2>Gurobi modeling examples</h2><p class="q">Does each case&#x27;s solution satisfy its model and match the objective Gurobi recorded in its notebook?</p><p>HiGHS and SCIP solve the Gurobi modeling-example formulations, with hypergraph partitioning of constraint matrices via Mt-KaHyPar.</p>
+<a class="more" href="https://github.com/symonyeal/Optimization-Factory/blob/main/apps/examples/README.md">How it works and all results</a></div>
+<div><div class="big">38</div><p class="unit">cases from Gurobi&#x27;s modeling-examples, all run in gate.py</p></div>
+<div><ul class="facts"><li>Each case&#x27;s objective is compared with the one Gurobi recorded in the notebook.</li><li>A test checks that HiGHS and SCIP agree on every linear case.</li></ul><p class="limit"><b>Where it stops.</b> HiGHS has no lazy-constraint callback, so the TSP re-solves the whole MIP after each round of subtour rows.</p></div></div></section></div>
+<div id="applications"><section class="band" id="fleet" style="background:#ffd23f"><div class="wrap">
+<div><h2>Electric fleets</h2><p class="q">When and where should electric vans and buses recharge, and how far is each plan from optimal?</p><p>Column generation with rounded capacity cuts and Lagrangian bounds on a station-path multigraph, with HiGHS for the integer decisions.</p>
+<a class="more" href="https://github.com/symonyeal/Optimization-Factory/blob/main/apps/fleet/README.md">How it works and all results</a></div>
+<div><div class="big">840.15</div><p class="unit">proved optimum on E-n33-k4, below the published 869.89</p></div>
+<div><ul class="facts"><li>The replayed E-n33-k4 solution has U 840.145836 and gap 0.000%, certified optimal, against a report value of 869.892175.</li><li>E-n22-k4, E-n23-k3, E-n30-k3 and E-n33-k4 are proved optimal.</li><li>E-n51-k5 is bracketed, not certified, with a 24.614% gap.</li></ul><p class="limit"><b>Where it stops.</b> Not done: reproducing TransLink dispatch, authorizing infrastructure, matching the speed of VROOM, PyVRP or HiGHS&#x27;s own MIP heuristics.</p></div></div></section><section class="band" id="power" style="background:#7fd1ff"><div class="wrap">
+<div><h2>Electricity clearing and pricing</h2><p class="q">How much side payment (uplift) does each electricity pricing rule leave, with the same dispatch?</p><p>Unit commitment MILP with marginal, convex-hull and average-incremental-cost prices.</p>
+<a class="more" href="https://github.com/symonyeal/Optimization-Factory/blob/main/apps/power/README.md">How it works and all results</a></div>
+<div><div class="big">$365</div><p class="unit">uplift under convex-hull pricing on the FERC staff case, down from $1,690 under marginal pricing</p></div>
+<div><ul class="facts"><li>The demand study takes 17 adaptively placed samples over 80–100% of the supplied demand.</li><li>Convex-hull price time grows quickly with the horizon and unit count.</li></ul><p class="limit"><b>Where it stops.</b> Not modelled: contingencies, losses, reserves, market mitigation.</p></div></div></section><section class="band" id="supply" style="background:#c3b1ff"><div class="wrap">
+<div><h2>Supply chain cuts</h2><p class="q">Which losses of one country&#x27;s output would cut world battery or solar production by 25%?</p><p>Recourse LP, interdiction MILP, and minimal cut sets enumerated three independent ways.</p>
+<a class="more" href="https://github.com/symonyeal/Optimization-Factory/blob/main/apps/supply/README.md">How it works and all results</a></div>
+<div><div class="big">Five</div><p class="unit">single points of failure in lithium-ion supply, all in China, if plants can switch chemistry</p></div>
+<div><ul class="facts"><li>The network is built from 2024 production statistics where they exist and export mass where they do not.</li><li>Cut sets of up to three losses are enumerated exactly, three ways that share no code.</li><li>Probabilities use recorded export-restriction onsets and are conditional scenarios, not forecasts.</li></ul><p class="limit"><b>Where it stops.</b> No measured production loss or calibrated forecast is claimed.</p></div></div></section><section class="band" id="panels" style="background:#ffa94d"><div class="wrap">
+<div><h2>Resilient supplier panels</h2><p class="q">Which USDA food suppliers keep every product covered if any one supplier fails?</p><p>Branch and bound for minimum-cardinality panels; Berge, FK-A, FK-B and MMCS enumerate minimal panels.</p>
+<a class="more" href="https://github.com/symonyeal/Optimization-Factory/blob/main/apps/panels/README.md">How it works and all results</a> · <a class="more" href="panels/index.html">Dashboard</a></div>
+<div><div class="big">30 of 40</div><p class="unit">baskets have no panel that survives any one supplier failure</p></div>
+<div><ul class="facts"><li>The verify step certifies 1,284 panels for the basket used in the README reproduction commands, with exhaustion complete.</li><li>Every panel is checked against the USDA list by separate code.</li><li>Benchmark timings come from one run on one laptop.</li></ul><p class="limit"><b>Where it stops.</b> The model uses qualification records and does not include capacity, price, delivery record, or whether a supplier will bid.</p></div></div></section><section class="band" id="metabolic" style="background:#9ee09e"><div class="wrap">
+<div><h2>Minimal metabolic interventions</h2><p class="q">Which reaction knockouts block a target function in E. coli, and where does the search spend its time?</p><p>MMCS minimal hitting-set enumeration over elementary modes, with exact double description.</p>
+<a class="more" href="https://github.com/symonyeal/Optimization-Factory/blob/main/apps/metabolic/README.md">How it works and all results</a></div>
+<div><div class="big">79.3%</div><p class="unit">of search nodes on the combined-growth search sit in dead subtrees, not repeated states</p></div>
+<div><ul class="facts"><li>The BiGG e_coli_core model has 100,274 elementary modes, which mcs modes reproduces.</li><li>Solutions are checked independently for coverage of every edge and a private witness row per vertex.</li></ul><p class="limit"><b>Where it stops.</b> Completeness of the lineage B growth and all-modes families is not independently checked.</p></div></div></section><section class="band" id="roads" style="background:#f7c8a0"><div class="wrap">
+<div><h2>Exact routing</h2><p class="q">How fast are shortest paths on city road networks under traffic updates?</p><p>Dijkstra, contraction hierarchies and customizable contraction hierarchies, compared by core-hours for requests and traffic updates per day.</p>
+<a class="more" href="https://github.com/symonyeal/Optimization-Factory/blob/main/apps/roads/README.md">How it works and all results</a> · <a class="more" href="roads/index.html">Dashboard</a></div>
+<div><div class="big">1.5–12.5</div><p class="unit">core-hours per billion requests for the cheapest engine (RoutingKit CH) across ten measured Korean network sizes</p></div>
+<div><ul class="facts"><li>RoutingKit CH answers path requests most cheaply on all ten measured Korean networks.</li><li>Partial CCH customization breaks even with full customization at 0.25–1.4% changed arcs.</li><li>Across eight cities, mean extra travel time on stale weights is 3.6–7.5% with the static speed table.</li></ul><p class="limit"><b>Where it stops.</b> Nationwide engine costs were not measured.</p></div></div></section><section class="band" id="hyperport" style="background:#a0e7e5"><div class="wrap">
+<div><h2>Return hypergraphs</h2><p class="q">Do co-movement hypergraphs of US stocks improve cardinality-constrained CVaR portfolios?</p><p>Zhou spectral clusters of stock hypergraphs added as rows to CVaR MILPs.</p>
+<a class="more" href="https://github.com/symonyeal/Optimization-Factory/blob/main/apps/hyperport/README.md">How it works and all results</a></div>
+<div><div class="big">0.71%</div><p class="unit">higher mean a year for minimum CVaR with hypergraph rows (0.57% net); t = 1.33, not distinguishable from zero</p></div>
+<div><ul class="facts"><li>The full run covers 288 holding months, January 2001 to December 2024, with HiGHS 1.16.0.</li><li>Adding the hypergraph rows lowered drawdown from 28.8% to 25.2% in this run.</li></ul><p class="limit"><b>Where it stops.</b> This is one universe (the largest 100 stocks) over one 24-year period.</p></div></div></section><section class="band" id="vqcc" style="background:#e0b0ff"><div class="wrap">
+<div><h2>Verifiable quantum circuit compilation</h2><p class="q">How many Toffoli gates does a GF(2^12) product need in the dqi decoder? (paraphrased from the README&#x27;s framing that Toffolis equal tensor rank)</p><p>Tensor rank of the GF(2^12) multiplication map, realized with one Toffoli per rank-one term, using subfield interpolation and flip-graph search.</p>
+<a class="more" href="https://github.com/symonyeal/Optimization-Factory/blob/main/apps/vqcc/README.md">How it works and all results</a></div>
+<div><div class="big">42</div><p class="unit">Toffolis per GF(2^12) product in the subfield-interpolation scheme, down from 63 for kickmix&#x27;s recursive Karatsuba</p></div>
+<div><ul class="facts"><li>Kickmix&#x27;s recursive Karatsuba multiplier uses 63 Toffolis (rank).</li><li>With the lower count on every product of the reference decoder, the static count is 5,725,461 − 58,211 × 21 = 4,503,030 Toffolis.</li></ul><p class="limit"><b>Where it stops.</b> Only the two baselines have been scored by the official verifiers.</p></div></div></section><section class="band" id="dualization" style="background:#ffe08a"><div class="wrap">
+<div><h2>Hypergraph dualization</h2><p class="q">MSc thesis: how does symmetry affect the Fredman–Khachiyan dualization algorithms?</p><p>FK-A and FK-B quasi-polynomial dualization algorithms, with Lean 4 proofs of the bounds.</p>
+<a class="more" href="https://github.com/symonyeal/Optimization-Factory/blob/main/apps/dualization/README.md">How it works and all results</a></div>
+<div><div class="big">3/7</div><p class="unit">frequency bound ε(7) proved, attained by the Fano plane</p></div>
+<div><ul class="facts"><li>The bound ε(7) = 3/7 is attained by the Fano plane (Corollary 3.2, Lean).</li><li>Every non-trivial transversal pair on n points satisfies n·ε² ≥ 1 (Theorem 3.1, Lean).</li><li>The general theorems use only the axioms propext, Classical.choice and Quot.sound.</li></ul><p class="limit"><b>Where it stops.</b> Engine outputs are leads until they are formalised.</p></div></div></section><section class="band" id="portfolio" style="background:#d0d4ff"><div class="wrap">
+<div><h2>Sparse portfolio optimization</h2><p class="q">Does picking at most K stocks by optimization beat picking them at random?</p><p>Cardinality-constrained mean-variance, CVaR, absolute-deviation and index-tracking models solved by HiGHS and SCIP.</p>
+<a class="more" href="https://github.com/symonyeal/Optimization-Factory/blob/main/apps/portfolio/README.md">How it works and all results</a></div>
+<div><div class="big">4 × 10⁻¹⁷</div><p class="unit">solver CVaR values agree with an independent recomputation to this precision; the investment test waits on CRSP data</p></div>
+<div><ul class="facts"><li>Public benchmark results test the implementation; individual-stock comparisons await the extract.</li></ul><p class="limit"><b>Where it stops.</b> The individual-stock evaluation requires a licensed CRSP extract that includes delisted firms.</p></div></div></section></div>
+
+<section class="dark" id="checks"><div class="wrap"><h2>How results are checked</h2>
+<div class="steps"><div class="step"><b>Replay</b>Every incumbent, from any arm or kernel, is evaluated on the original model before it counts.</div><div class="step"><b>Certificates</b>Bounds come from exact integer duals, node potentials or a solver's proof. When two arms contradict each other, the race reports a conflict instead of an answer.</div><div class="step"><b>Held-out sets</b>On Biq Mac and the spin glasses, a configuration is frozen on development instances, then run once on held-out ones.</div><div class="step"><b>Gate</b><code>python gate.py</code> runs formatting, lints, every Rust and Python test, the example cases and the Lean proofs before each push.</div></div>
+<p>Selected steps are proved in Lean 4: odd-cycle validity, the safe bound, QUBO pruning, the independent-set penalty and a colour bound.</p></div></section>
+
+<section class="dark" id="limits"><div class="wrap"><h2>Limits</h2>
+<p>The benchmarks ran on one laptop, one run per configuration unless stated. The allocator's measurements cover 53
+linear modelling examples, 13 MIPLIB 2017 instances and generated families, not the full MIPLIB benchmark. Each band
+above ends with what its source states it does not cover.</p></div></section>
+<footer class="wrap">Built by <code>home.py</code> at f1d7217 from <code>docs/home.json</code> and
+<code>results/allocator/</code>. The page format follows MIT Lu Lab's <a href="https://mit-lu-lab.github.io/agentic-solver/">Agentic Solver</a> site.
+<a href="https://github.com/symonyeal/Optimization-Factory">Source on GitHub</a>, MIT licence for the shared crates.</footer>
+</body></html>
