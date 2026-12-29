@@ -2,7 +2,7 @@
 
 Personal site: projects and experience. [Site](https://symonyeal.github.io/)
 
-`build.py` generates a static page from four TOML content files. The published site makes no third-party requests and needs no application server.
+`build.py` generates a static page from the TOML files and a pinned record of project results. The published site makes no third-party requests and needs no application server.
 
 | Path | Contents |
 | --- | --- |
@@ -24,6 +24,16 @@ python -m http.server 8765 --bind 127.0.0.1 --directory site
 ```
 
 Open http://127.0.0.1:8765/. Opening `site/index.html` directly also works.
+
+## Release facts
+
+Run these checks against the intended local project commits before publishing. The importer reads each repository at HEAD and never executes its code.
+
+```text
+python -I qa/facts.py ../MMA-Career-Rankings ../Optimization-Factory --check
+```
+
+To adopt new results, omit `--check`, inspect the revisions and figures in `content/facts.json`, then run `python build.py` and `python gate.py`. MMA counts must match the generated release table and snapshot. Metabolic uses the combined-growth row. The Biq Mac exhibit keeps the original one-core comparison and the later frozen qof-auto run. Review any changed solver or population before updating the importer.
 
 ## Project entries
 

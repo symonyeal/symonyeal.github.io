@@ -43,15 +43,7 @@ title = "Max-Cut problems solved to optimality"
 subtitle = "Biq Mac, one core, 60-second budget. I tested qof-auto after the original comparison. It ran up to 4.5 seconds over budget."
 source = "https://github.com/symonyeal/Optimization-Factory/blob/main/docs/BIQMAC.md"
 
-[[exhibit.group]]
-label = "Sparse graphs"
-n = 64
-values = [["qof-auto", 50], ["SCIP 10", 34], ["HiGHS 1.15.1", 33]]
-
-[[exhibit.group]]
-label = "Dense graphs"
-n = 194
-values = [["qof-auto", 54], ["SCIP 10", 13], ["HiGHS 1.15.1", 12]]
+# Held-out counts come from content/facts.json.
 
 [canada]
 title = "Canada Data Factory"

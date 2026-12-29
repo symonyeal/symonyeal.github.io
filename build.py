@@ -6,6 +6,7 @@
 The page is a function of the content files alone, so `tests/` can rebuild and compare.
 content/resume.toml is read only for the experience timeline; no résumé is published.
 """
+import json
 import sys
 import tomllib
 from html import escape as e
@@ -21,7 +22,29 @@ def load(name):
     return tomllib.loads((R / "content" / f"{name}.toml").read_text(encoding="utf-8"))
 
 
-P, CV, PR, FX = load("profile"), load("resume"), load("projects")["project"], load("factory")
+def projects(facts):
+    if facts["version"] != 1:
+        raise ValueError("Unsupported facts version")
+    mma, factory = facts["mma"], facts["factory"]
+    cards = load("projects")["project"]
+    by_slug = {p["slug"]: p for p in cards}
+    n, total = mma["covered"], mma["eligible"]
+    fields = {
+        "mma-rankings": {**mma, "coverage": f"{n / total:.1%}"},
+        "metabolic-cut-sets": {**factory["combined_growth"], "revision": factory["revision"]},
+    }
+    for slug, values in fields.items():
+        card = by_slug[slug]
+        for key in ("finding", "stat", "source"):
+            card[key] = card[key].format_map(values)
+        card["results"] = [line.format_map(values) for line in card["results"]]
+    fx = load("factory")
+    fx["exhibit"]["group"] = factory["biqmac"]
+    return cards, fx
+
+
+P, CV = load("profile"), load("resume")
+PR, FX = projects(json.loads((R / "content/facts.json").read_text(encoding="utf-8")))
 
 
 def a(url, label, cls=""):

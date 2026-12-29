@@ -115,7 +115,7 @@ title = "Minimal Metabolic Interventions"
 year = "2026"
 subject = "Discrete mathematics"
 finding = "Measures where the search for minimal reaction knockouts spends its time in E. coli models."
-stat = "79.3%"
+stat = "{dead}"
 stat_label = "of search nodes on the combined-growth search sit in dead subtrees, not repeated states"
 methods = ["Elementary modes by exact double description", "MMCS hitting-set enumeration with twins merged", "Census of where the search spends its nodes", "Checks against brute force, Berge, SHD and an LP oracle"]
 crates = ["transversal"]
@@ -123,29 +123,29 @@ problem = "A minimal cut set of a metabolic network is a set of reactions whose 
 approach = "Elementary modes of a BiGG model are enumerated in exact integer arithmetic; MMCS enumerates the minimal hitting sets with static twins merged; every enumerated family is checked against at least one independent enumerator (brute force, Berge, SHD or an LP cut oracle)."
 results = [
   "BiGG e_coli_core: the 100,274 elementary modes are reproduced.",
-  "Dead subtrees hold 26% to 79% of search nodes across six instances (79.3% on the 38,391-node combined-growth search).",
+  "Dead subtrees hold 26% to 79% of search nodes across six instances ({dead} on the {nodes:,}-node combined-growth search).",
   "Reusing isomorphic states could save at most 7.1 percentage points beyond exact repeats, below the predeclared 1/6 threshold, so the study stopped there.",
 ]
 limits = "Two reconstructions of one organism; no claim across organisms. Times are laptop measurements."
 contribution = "Independent project: enumeration code, independent checks and the search-node census."
 tags = ["hypergraph dualization", "metabolic networks", "exact arithmetic", "Rust"]
 links = [["Repository", "https://github.com/symonyeal/Optimization-Factory/tree/main/apps/metabolic"]]
-source = "README, Background, Result and Limits (8ce45c4)"
+source = "Optimization-Factory apps/metabolic/EVIDENCE.md, A combined-growth ({revision:.7})"
 
 [[project]]
 slug = "mma-rankings"
 title = "MMA Career Rankings"
 year = "2026"
 subject = "Applied statistics"
-finding = "Era-adjusted ratings for 34,150 fighters, ranked by career, peak and current form."
-stat = "81,643"
+finding = "Era-adjusted ratings for {fighters:,} fighters, ranked by career, peak and current form."
+stat = "{fights:,}"
 stat_label = "professional fights rated"
 methods = ["Whole-History Rating: Bayesian paired comparison over whole careers", "Promotion strength shrunk toward the average where evidence is thin", "Prequential evaluation and uncertainty intervals", "Fighter identity resolved across data sources"]
 crates = []
 problem = "Ranking fighters across three decades and many promotions: rating scales drift upward over time, promotions differ in depth, and a short unbeaten record can look better than a long elite career."
 approach = "Whole-History Rating (Coulom, 2008) fitted to every career at once, so later results revalue earlier wins. Promotion weights are kept out of the rating and pulled toward the average where evidence is thin. The model is written in Rust; source acquisition and staging are in Python."
 results = [
-  "81,643 rated fights and 34,150 rated fighters; whole-career coverage for 1,827 of 1,840 eligible fighters (99.3%).",
+  "The {snapshot} release covers {fights:,} rated fights and {fighters:,} fighters through {through}. Whole-career records cover {covered:,} of {eligible:,} eligible fighters ({coverage}).",
   "Published All-time and Prime boards for men and women, with Current and weight-class boards for UFC fighters.",
   "The site lets a reader filter boards by roster, weight class, board size and minimum rated bouts, and overlay fighters’ career arcs.",
 ]
@@ -153,7 +153,7 @@ limits = "Not yet shown to predict fights better than a simpler rating; that tes
 contribution = "Independent project: rating model, data assembly, release checks and interactive site."
 tags = ["rating systems", "Bayesian inference", "paired comparison", "data visualization", "Rust", "Python"]
 links = [["Interactive site", "https://symonyeal.github.io/MMA-Career-Rankings/"], ["Repository", "https://github.com/symonyeal/MMA-Career-Rankings"]]
-source = "README, Rankings, Rating model, release facts and Structure (d0b365e)"
+source = "MMA-Career-Rankings release facts and rating_run.json, {snapshot} ({revision:.7})"
 
 
 [[project]]

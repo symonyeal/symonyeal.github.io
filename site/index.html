@@ -170,14 +170,14 @@
 </div>
 <h3 class="group">Other projects</h3>
 <ul class="nodes"><li class="node" id="mma-rankings"><details>
-<summary><span class="n-title"><a href="https://symonyeal.github.io/MMA-Career-Rankings/" rel="noopener">MMA Career Rankings</a></span><span class="n-what">Era-adjusted ratings for 34,150 fighters, ranked by career, peak and current form.</span></summary>
+<summary><span class="n-title"><a href="https://symonyeal.github.io/MMA-Career-Rankings/" rel="noopener">MMA Career Rankings</a></span><span class="n-what">Era-adjusted ratings for 34,160 fighters, ranked by career, peak and current form.</span></summary>
 <div class="n-body">
 <dl>
 <div><dt>Question</dt><dd>Ranking fighters across three decades and many promotions: rating scales drift upward over time, promotions differ in depth, and a short unbeaten record can look better than a long elite career.</dd></div>
 <div><dt>Methods</dt><dd><ul><li>Whole-History Rating: Bayesian paired comparison over whole careers</li><li>Promotion strength shrunk toward the average where evidence is thin</li><li>Prequential evaluation and uncertainty intervals</li><li>Fighter identity resolved across data sources</li></ul></dd></div>
 <div><dt>Approach</dt><dd>Whole-History Rating (Coulom, 2008) fitted to every career at once, so later results revalue earlier wins. Promotion weights are kept out of the rating and pulled toward the average where evidence is thin. The model is written in Rust; source acquisition and staging are in Python.</dd></div>
-<div><dt>Results</dt><dd><ul><li>81,643 rated fights and 34,150 rated fighters; whole-career coverage for 1,827 of 1,840 eligible fighters (99.3%).</li><li>Published All-time and Prime boards for men and women, with Current and weight-class boards for UFC fighters.</li><li>The site lets a reader filter boards by roster, weight class, board size and minimum rated bouts, and overlay fighters’ career arcs.</li></ul></dd></div>
-<div><dt>Key result</dt><dd><b>81,643</b> professional fights rated</dd></div>
+<div><dt>Results</dt><dd><ul><li>The 2026-12-21 release covers 81,720 rated fights and 34,160 fighters through 2026-12-12. Whole-career records cover 1,830 of 1,850 eligible fighters (98.9%).</li><li>Published All-time and Prime boards for men and women, with Current and weight-class boards for UFC fighters.</li><li>The site lets a reader filter boards by roster, weight class, board size and minimum rated bouts, and overlay fighters’ career arcs.</li></ul></dd></div>
+<div><dt>Key result</dt><dd><b>81,720</b> professional fights rated</dd></div>
 <div><dt>Limits</dt><dd>Not yet shown to predict fights better than a simpler rating; that test is open. Promotion labels are missing from 54% of rated fights.</dd></div>
 <div><dt>My part</dt><dd>Independent project: rating model, data assembly, release checks and interactive site.</dd></div>
 </dl>
