@@ -1,9 +1,11 @@
 # The root node of the project tree: the Optimization Factory. Text is copied from the Optimization-Factory
-# README (Where things are, Algorithms) and docs/BIQMAC.md (qof-auto, f187700).
+# docs/GUIDE.md (Where things are, Algorithms) and docs/BIQMAC.md (qof-auto, f187700). `site` is the factory's
+# homepage, copied into site/factory/ from the factory's `python home.py` output.
 
 title = "Optimization Factory"
 repo = "https://github.com/symonyeal/Optimization-Factory"
-algorithms = "https://github.com/symonyeal/Optimization-Factory#algorithms"
+site = "factory/"
+algorithms = "https://github.com/symonyeal/Optimization-Factory/blob/main/docs/GUIDE.md#algorithms"
 lead = "Rust solvers for routing, scheduling and network design. I test them against published benchmarks and apply them to problems like charging a fleet of electric buses."
 
 # Crates of the workspace, in display order. Each project's `crates` field names the ones it uses.

@@ -141,9 +141,10 @@ def feature(x, group, chart):
     if group == "app":
         crates = "".join(f'<button type="button" class="crate" data-crate="{c["name"]}" aria-pressed="false" title="{e(c["text"])}">{c["name"]}</button>'
                          for c in x["crate"] if any(c["name"] in p["crates"] for p in apps))
-        tools = f'<p>Highlight applications by Rust crate</p><div class="crates">{crates}{a(x["algorithms"], "Algorithms")}</div>'
+        code = a(x["repo"], "Code") if "site" in x else ""
+        tools = f'<p>Highlight applications by Rust crate</p><div class="crates">{crates}{a(x["algorithms"], "Algorithms")}{code}</div>'
     return f"""<section class="feature {group}">
-<h3>{a(x['repo'], x['title'])}</h3>
+<h3>{a(x.get('site', x['repo']), x['title'])}</h3>
 <p class="lead">{e(x['lead'])}</p>
 {chart}
 <details class="browse"><summary>{'All applications' if group == 'app' else 'Dashboards and library'} ({len(apps)})</summary>
