@@ -50,6 +50,6 @@ python qa/sources.py                # card numbers against origin READMEs, outbo
 python qa/browser.py                 # with the local server running
 ```
 
-`python gate.py` runs the first two.
+`python gate.py` runs the first two and compares published inputs when both source repositories are present as siblings. If either is absent, the gate reports that comparison as skipped. A revision-only change preserves the pinned record.
 
 Code: MIT. Text: © Saimon Islam. Font: Inter, SIL Open Font License (`site/assets/fonts/OFL.txt`).
