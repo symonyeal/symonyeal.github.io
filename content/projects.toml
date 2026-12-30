@@ -314,14 +314,6 @@ links = [["Repository", "https://github.com/symonyeal/Optimization-Factory/tree/
 app = "examples"
 
 [[project]]
-slug = "library"
-title = "Canadian data library"
-finding = "Download, store and replay public data from Rust, SQL or the command line."
-crates = []
-links = [["Repository", "https://github.com/symonyeal/Canada-Data-Factory/tree/main/apps/library"]]
-canada = "library"
-
-[[project]]
 slug = "football-hypergraph-analytics"
 title = "Football Hypergraph Analytics"
 finding = "Do teams that rely on a few players to create chances keep doing so in the second half of the season?"

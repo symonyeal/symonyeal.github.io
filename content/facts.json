@@ -10,7 +10,7 @@
     "eligible": 1850
   },
   "factory": {
-    "revision": "f1d721733958b43c3570eec309b9c964bc108d71",
+    "revision": "d7fccaa9f4c22a3b93d9c474a3936b575dc59ab3",
     "combined_growth": {
       "nodes": 38391,
       "dead": "79.3%"
@@ -20,8 +20,8 @@
         "label": "Sparse graphs",
         "values": [
           [
-            "qof-auto",
-            50
+            "Factory",
+            42
           ],
           [
             "SCIP 10",
@@ -38,8 +38,8 @@
         "label": "Dense graphs",
         "values": [
           [
-            "qof-auto",
-            54
+            "Factory",
+            36
           ],
           [
             "SCIP 10",
@@ -52,6 +52,44 @@
         ],
         "n": 194
       }
+    ],
+    "biqmac_later": {
+      "sparse": 50,
+      "dense": 54,
+      "over": "4.5",
+      "frozen_over": "85"
+    }
+  },
+  "canada": {
+    "revision": "ef1b3fa21f820cba4c576a2018a6537baa057828",
+    "first": 2000,
+    "moves": [
+      10358,
+      13294,
+      12465,
+      12525,
+      18451,
+      23562,
+      29402,
+      27957,
+      24844,
+      16784,
+      17003,
+      22896,
+      26453,
+      28370,
+      25660,
+      16163,
+      13197,
+      13964,
+      12903,
+      14550,
+      12708,
+      23497,
+      31484,
+      35823,
+      27777,
+      24344
     ]
   }
 }

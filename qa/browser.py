@@ -7,18 +7,21 @@ Checks, at widths 360, 390, 768 and 1440: no horizontal scroll; every
 nav target exists; a project opens and a crate marks its projects. --external
 also requests every outbound link. Screenshots go to qa/out/.
 """
+
 import sys, urllib.error, urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 base = next((x for x in sys.argv[1:] if x.startswith(("http", "file:"))), "http://127.0.0.1:8765/")
-out = Path(__file__).parent / "out"; out.mkdir(exist_ok=True)
+out = Path(__file__).parent / "out"
+out.mkdir(exist_ok=True)
 fail = []
 
 
 def check(ok, msg):
     print(("ok   " if ok else "FAIL ") + msg)
-    if not ok: fail.append(msg)
+    if not ok:
+        fail.append(msg)
 
 
 with sync_playwright() as pw:
@@ -38,7 +41,7 @@ with sync_playwright() as pw:
     pg.goto(base, wait_until="networkidle")
     for h in pg.eval_on_selector_all(".top nav a", "as => as.map(a => a.getAttribute('href'))"):
         if "#" in h:
-            check(pg.locator(h[h.index("#"):]).count() == 1, f"nav target {h}")
+            check(pg.locator(h[h.index("#") :]).count() == 1, f"nav target {h}")
     pg.click(".app .browse > summary")
     pg.click("#electric-fleet summary .n-what")
     check(pg.eval_on_selector("#electric-fleet details", "d => d.open"), "project opens on click")
@@ -51,7 +54,8 @@ with sync_playwright() as pw:
 if "--external" in sys.argv:
     for u in hrefs:
         if "linkedin.com" in u:  # LinkedIn answers 999 to non-browser clients; checked by hand
-            print("skip " + u); continue
+            print("skip " + u)
+            continue
         try:
             q = urllib.request.Request(u, method="GET", headers={"User-Agent": "Mozilla/5.0 link-check"})
             code = urllib.request.urlopen(q, timeout=30).status

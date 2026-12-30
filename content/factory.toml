@@ -1,5 +1,5 @@
 # The root node of the project tree: the Optimization Factory. Text is copied from the Optimization-Factory
-# docs/GUIDE.md (Where things are, Algorithms) and docs/BIQMAC.md (qof-auto, f187700). `site` is the factory's
+# docs/GUIDE.md (Where things are, Algorithms) and docs/BIQMAC.md (the pre-registered held-out run; qof-auto, f187700, tested later). `site` is the factory's
 # homepage, copied into site/factory/ from the factory's `python home.py` output.
 
 title = "Optimization Factory"
@@ -37,20 +37,16 @@ text = "Weighted hypergraphs and Zhou's ranking operator"
 name = "base"
 text = "Shared digraph, label-setting search and random stream"
 
-# The benchmark exhibit under the root node. Certified = solved to proven optimality within the budget.
+# The benchmark exhibit under the root node. Proved = solved to a proven optimum within the budget.
 [exhibit]
-title = "Max-Cut problems solved to optimality"
-subtitle = "Biq Mac, one core, 60-second budget. I tested qof-auto after the original comparison. It ran up to 4.5 seconds over budget."
+title = "Max-Cut problems solved to a proven optimum"
+subtitle = "Biq Mac, one core, 60-second budget, on problems not used for tuning, run once. The factory ran up to {frozen_over} seconds over budget. A setting I tested afterwards, qof-auto, proved {sparse} sparse and {dense} dense problems and ran up to {over} seconds over."
 source = "https://github.com/symonyeal/Optimization-Factory/blob/main/docs/BIQMAC.md"
 
-# Held-out counts come from content/facts.json.
+# The counts come from content/facts.json.
 
 [canada]
 title = "Canada Data Factory"
 repo = "https://github.com/symonyeal/Canada-Data-Factory"
-lead = "Three dashboards and a Rust library for Canadian public data. Compare communities, follow moves between provinces and see where renters spend the most on shelter."
-# Statistics Canada 17-10-0022-01 via apps/migration/site/flows.js, years[year][Ontario][Alberta].
-moves = [
-  10358, 13294, 12465, 12525, 18451, 23562, 29402, 27957, 24844, 16784, 17003, 22896, 26453,
-  28370, 25660, 16163, 13197, 13964, 12903, 14550, 12708, 23497, 31484, 35823, 27777, 24344
-]
+lead = "Three dashboards for Canadian public data. Compare communities, follow moves between provinces and see where renters spend the most on shelter."
+# Moves from Ontario to Alberta come from content/facts.json (Statistics Canada 17-10-0022-01 via apps/migration/site/flows.js).

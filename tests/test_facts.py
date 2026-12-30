@@ -44,3 +44,22 @@ def test_card_inputs():
     assert metabolic["stat"] == "44.1%"
     assert any("44.1% on the 12,345-node" in line for line in metabolic["results"])
     assert fx["exhibit"]["group"] == data["factory"]["biqmac"]
+
+
+FLOWS = 'const atlas={"names":["Alberta","Ontario"],"years":{"2001":[[null,5],[7,null]],"2000":[[null,4],[6,null]]}};'
+
+
+def test_migration():
+    assert facts.migration(FLOWS) == {"first": 2000, "moves": [6, 7]}
+    with pytest.raises(ValueError, match="Missing migration years"):
+        facts.migration(FLOWS.replace('"2001"', '"2002"'))
+    with pytest.raises(ValueError, match="Invalid migration counts"):
+        facts.migration(FLOWS.replace("[7,null]", "[0,null]"))
+
+
+def test_migration_chart():
+    data = json.loads(facts.FILE.read_text(encoding="utf-8"))
+    data["canada"].update(first=1990, moves=[3, 9, 5])
+    _, fx = build.projects(data)
+    html = build.migration(fx["canada"])
+    assert "peaked at 9 in 1991/92" in html and "5 for 1992/93" in html

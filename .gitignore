@@ -3,3 +3,5 @@ __pycache__/
 .ruff_cache/
 qa/out/
 site/_og.html
+qa/paths.local.json
+/hooks/env.sh

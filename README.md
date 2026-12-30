@@ -30,10 +30,10 @@ Open http://127.0.0.1:8765/. Opening `site/index.html` directly also works.
 Run these checks against the intended local project commits before publishing. The importer reads each repository at HEAD and never executes its code.
 
 ```text
-python -I qa/facts.py ../MMA-Career-Rankings ../Optimization-Factory --check
+python -I qa/facts.py ../MMA-Career-Rankings ../Optimization-Factory ../Canada-Data-Factory --check
 ```
 
-To adopt new results, omit `--check`, inspect the revisions and figures in `content/facts.json`, then run `python build.py` and `python gate.py`. MMA counts must match the generated release table and snapshot. Metabolic uses the combined-growth row. The Biq Mac exhibit keeps the original one-core comparison and the later frozen qof-auto run. Review any changed solver or population before updating the importer.
+To adopt new results, omit `--check`, inspect the revisions and figures in `content/facts.json`, then run `python build.py` and `python gate.py`. MMA counts must match the generated release table and snapshot. Metabolic uses the combined-growth row. The Biq Mac exhibit keeps the original one-core comparison and the later frozen qof-auto run. The Ontario-to-Alberta chart reads `apps/migration/site/flows.js` from Canada-Data-Factory. Review any changed solver or population before updating the importer. `python gate.py` runs the check and fails if a checkout is missing; when the three repositories are not siblings of this one, give their paths in the untracked `qa/paths.local.json` as `{"rankings": ..., "factory": ..., "canada": ...}`.
 
 ## Project entries
 
@@ -50,6 +50,6 @@ python qa/sources.py                # card numbers against origin READMEs, outbo
 python qa/browser.py                 # with the local server running
 ```
 
-`python gate.py` runs the first two and compares published inputs when both source repositories are present as siblings. If either is absent, the gate reports that comparison as skipped. A revision-only change preserves the pinned record.
+`python gate.py` runs the first two, checks Python formatting and compares published inputs with the three source repositories (see Release facts); it fails if a checkout is missing. A revision-only change preserves the pinned record. Run `git config core.hooksPath hooks` once per clone so that `hooks/pre-push` runs the gate before every push.
 
 Code: MIT. Text: © Saimon Islam. Font: Inter, SIL Open Font License (`site/assets/fonts/OFL.txt`).
